@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # TMDbAPIPHP                                    ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -11,7 +13,7 @@
 namespace Tmdb;
 
 /**
- * Configuration class for musicBrainzPHP
+ * Configuration class for TMDbAPIPHP
  * @author ed (github user: duck7000)
  */
 class Config
@@ -23,33 +25,33 @@ class Config
      * server. It doesn't need to be under documentroot.
      * @var string
      */
-    public $cacheDir = './cache/';
+    public string $cacheDir = './cache/';
 
     /**
      * Use cached pages if available?
      * @var bool
      */
-    public $cacheUse = false;
+    public bool $cacheUse = false;
 
     /**
      * Store the pages retrieved for later use?
      * @var bool
      */
-    public $cacheStore = false;
+    public bool $cacheStore = false;
 
     /**
      * Use zip compression for caching the retrieved html-files?
      * @see $converttozip if you're changing from false to true
      * @var bool
      */
-    public $cacheUseZip = false;
+    public bool $cacheUseZip = false;
 
     /**
      * Convert non-zip cache-files to zip
      * You might want to use this if you weren't gzipping your cache files, but now are. They will be rewritten when they're used
      * @var bool
      */
-    public $cacheConvertZip = false;
+    public bool $cacheConvertZip = false;
 
     /**
      * Cache expiration time - cached pages older than this value (in seconds) will
@@ -57,31 +59,31 @@ class Config
      * If 0 cached pages will never expire
      * @var int
      */
-    public $cacheExpire = 604800;
+    public int $cacheExpire = 604800;
     
     /**
      * TMDb API base url
      * @var string
      */
-    public $apiUrl = 'https://api.themoviedb.org';
+    public string $apiUrl = 'https://api.themoviedb.org';
 
     /**
      * TMDb API version
      * @var string
      */
-    public $apiVersion = '3';
+    public string $apiVersion = '3';
 
  /**
      * TMDb API bearer token (NOT API key!)
      * @var string
      */
-    public $apiToken = '';
+    public string $apiToken = '';
 
     /**
      * TMDb API base image url
      * @var string
      */
-    public $baseImageUrl = 'https://image.tmdb.org/t/p';
+    public string $baseImageUrl = 'https://image.tmdb.org/t/p';
 
     /**
      * TMDb API poster image size, default: w185
@@ -90,7 +92,7 @@ class Config
      *      w92, w154, w185, w342, w500, w780 (w = width)
      * @var string
      */
-    public $posterImageSize = 'w185';
+    public string $posterImageSize = 'w185';
 
     /**
      * TMDb API person profile image size, default: w185
@@ -99,7 +101,7 @@ class Config
      *      w45, w185, h632 (w = width, h= height)
      * @var string
      */
-    public $profileImageSize = 'w185';
+    public string $profileImageSize = 'w185';
 
     /**
      * TMDb API company logo image size, default: w92
@@ -108,7 +110,7 @@ class Config
      *      w45, w92, w154, w185, w300, w500 (w = width)
      * @var string
      */
-    public $logoImageSize = 'w92';
+    public string $logoImageSize = 'w92';
 
     /**
      * TMDb API backdrop image size, default: w300
@@ -117,7 +119,7 @@ class Config
      *      w300, w780, w1280 (w = width)
      * @var string
      */
-    public $backdropImageSize = 'w300';
+    public string $backdropImageSize = 'w300';
 
     /**
      * TMDb API still image size, default: w185
@@ -126,26 +128,26 @@ class Config
      *      w92, w185, w300 (w = width)
      * @var string
      */
-    public $stillImageSize = 'w185';
+    public string $stillImageSize = 'w185';
 
     // Debug config
     /**
      * Debug mode true or false
      * @var bool
      */
-    public $debug = false;
+    public bool $debug = false;
 
     /**
      * Throw Exception if something goes wrong with the api call
      * True: throws Exception, false: returns empty object
      * @var bool
      */
-    public $throwHttpExceptions = false;
+    public bool $throwHttpExceptions = false;
 
     /**
      * Set curlopt_timout (in seconds), this is the time out if curl has a connection problem
      * @var int
      */
-    public $curloptTimeout = 30;
+    public int $curloptTimeout = 30;
 
 }
