@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # TMDbAPIPHP                                    ed (github user: duck7000)  #
-# written by ed (github user: duck7000)                                     #
+# written by Ed (github user: duck7000)                                     #
 # ------------------------------------------------------------------------- #
 # This program is free software; you can redistribute and/or modify it      #
 # under the terms of the GNU General Public License (see doc/LICENSE)       #
@@ -13,20 +15,20 @@ namespace Psr\Log;
 use Stringable;
 
     /**
-     * Describes a logger instance.
-     * The message MUST be a string or object implementing __toString().
+     * Describes a logger instance
+     * The message MUST be a string or object implementing __toString()
      * The message MAY contain placeholders in the form: {foo} where foo
-     * will be replaced by the context data in key "foo".
+     * will be replaced by the context data in key "foo"
      * The context array can contain arbitrary data. The only assumption that
      * can be made by implementors is that if an Exception instance is given
-     * to produce a stack trace, it MUST be in a key named "exception".
+     * to produce a stack trace, it MUST be in a key named "exception"
      * See https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-3-logger-interface.md
-     * for the full interface specification.
+     * for the full interface specification
     */
 interface LoggerInterface
 {
     /**
-     * System is unusable.
+     * System is unusable
      * @param string $message
      * @param array  $context
      * @return void
@@ -44,7 +46,7 @@ interface LoggerInterface
     public function alert(Stringable|string $message, array $context = []): void;
 
     /**
-     * Critical conditions.
+     * Critical conditions
      * Example: Application component unavailable, unexpected exception
      * @param string $message
      * @param array  $context
@@ -80,7 +82,7 @@ interface LoggerInterface
     public function notice(Stringable|string $message, array $context = []): void;
 
     /**
-     * Interesting events.
+     * Interesting events
      * Example: User logs in, SQL logs
      * @param string $message
      * @param array  $context
@@ -98,9 +100,9 @@ interface LoggerInterface
 
     /**
      * Logs with an arbitrary level
-     * @param mixed  $level
+     * @param $level
      * @param string $message
-     * @param array  $context
+     * @param array $context
      * @return void
      */
     public function log($level, Stringable|string $message, array $context = []): void;

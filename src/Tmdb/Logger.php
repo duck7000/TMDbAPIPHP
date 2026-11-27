@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # TMDbAPIPHP                                    ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -27,7 +29,7 @@ class Logger implements LoggerInterface
     }
 
     /**
-     * System is unusable.
+     * System is unusable
      * @param string $message
      * @param array $context
      * @return void
@@ -38,9 +40,8 @@ class Logger implements LoggerInterface
     }
 
     /**
-     * Action must be taken immediately.
-     * Example: Entire website down, database unavailable, etc. This should
-     * trigger the SMS alerts and wake you up.
+     * Action must be taken immediately
+     * Example: Entire website down, database unavailable, etc. This should trigger the SMS alerts and wake you up
      * @param string $message
      * @param array $context
      * @return void
@@ -51,8 +52,8 @@ class Logger implements LoggerInterface
     }
 
     /**
-     * Critical conditions.
-     * Example: Application component unavailable, unexpected exception.
+     * Critical conditions
+     * @note Example: Application component unavailable, unexpected exception
      * @param string $message
      * @param array $context
      * @return void
@@ -63,8 +64,7 @@ class Logger implements LoggerInterface
     }
 
     /**
-     * Runtime errors that do not require immediate action but should typically
-     * be logged and monitored.
+     * Runtime errors that do not require immediate action but should typically be logged and monitored
      * @param string $message
      * @param array $context
      * @return void
@@ -75,43 +75,42 @@ class Logger implements LoggerInterface
     }
 
     /**
-     * Exceptional occurrences that are not errors.
-     * Example: Use of deprecated APIs, poor use of an API, undesirable things
-     * that are not necessarily wrong.
+     * Exceptional occurrences that are not errors
+     * @note Example: Use of deprecated APIs, poor use of an API, undesirable things that are not necessarily wrong
      * @param string $message
      * @param array $context
      * @return void
      */
     public function warning(Stringable|string $message, array $context = []): void
     {
-        $this->log('debug', $message, $context);
+        $this->log('warning', $message, $context);
     }
 
     /**
-     * Normal but significant events.
+     * Normal but significant events
      * @param string $message
      * @param array $context
      * @return void
      */
     public function notice(Stringable|string $message, array $context = []): void
     {
-        $this->log('debug', $message, $context);
+        $this->log('notice', $message, $context);
     }
 
     /**
-     * Interesting events.
-     * Example: User logs in, SQL logs.
+     * Interesting events
+     * @note Example: User logs in, SQL logs
      * @param string $message
      * @param array $context
      * @return void
      */
     public function info(Stringable|string $message, array $context = []): void
     {
-        $this->log('debug', $message, $context);
+        $this->log('info', $message, $context);
     }
 
     /**
-     * Detailed debug information.
+     * Detailed debug information
      * @param string $message
      * @param array $context
      * @return void
@@ -122,8 +121,8 @@ class Logger implements LoggerInterface
     }
 
     /**
-     * Logs with an arbitrary level.
-     * @param mixed $level
+     * Logs with an arbitrary level
+     * @param $level
      * @param string $message
      * @param array $context
      * @return void

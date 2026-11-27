@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # TMDbAPIPHP                                    ed (github user: duck7000)  #
-# written by ed (github user: duck7000)                                     #
+# written by Ed                                                             #
 # ------------------------------------------------------------------------- #
 # This program is free software; you can redistribute and/or modify it      #
 # under the terms of the GNU General Public License (see doc/LICENSE)       #
@@ -26,15 +28,15 @@ class Cache implements CacheInterface
 
     /**
      * Cache constructor.
-     * @param string Config $config
-     * @param string oggerInterface $logger
+     * @param Config $config
+     * @param LoggerInterface $logger
      * @throws Exception
      */
     public function __construct(Config $config, LoggerInterface $logger)
     {
         $this->config = $config;
         $this->logger = $logger;
-        if (($this->config->cacheUse|| $this->config->cacheStore) && !is_dir($this->config->cacheDir)) {
+        if (($this->config->cacheUse || $this->config->cacheStore) && !is_dir($this->config->cacheDir)) {
             @mkdir($this->config->cacheDir, 0700, true);
             if (!is_dir($this->config->cacheDir)) {
                 $this->logger->critical("[Cache] Configured cache directory [{$this->config->cacheDir}] does not exist!");
@@ -50,9 +52,14 @@ class Cache implements CacheInterface
     }
 
     /**
-     * @inheritdoc
+     * Fetches a value from the cache
+     * @param string $key     The unique key of this item in the cache
+     * @param mixed  $default Default value to return if the key does not exist
+     * @return mixed
+     * @throws \Psr\SimpleCache\InvalidArgumentException
+     *   MUST be thrown if the $key string is not a legal value
      */
-    public function get($key, $default = null)
+    public function get(string $key, mixed $default = null): mixed
     {
         if (!$this->config->cacheUse) {
             return $default;
@@ -60,15 +67,15 @@ class Cache implements CacheInterface
         $cleanKey = $this->sanitiseKey($key);
         $fname = $this->config->cacheDir . '/' . $cleanKey;
         if (!file_exists($fname)) {
+            $this->logger->debug("[Cache] Cache miss for [$key]");
             return $default;
         }
+        $this->logger->debug("[Cache] Cache hit for [$key]");
         if ($this->config->cacheUseZip) {
             $content = file_get_contents('compress.zlib://' . $fname); // This can read uncompressed files too
             if (!$content) {
-                $this->logger->debug("[Cache] Cache miss for [$key]");
                 return $default;
             }
-            $this->logger->debug("[Cache] Cache hit for [$key]");
             if ($this->config->cacheConvertZip) {
                 @$fp = fopen($fname, "r");
                 $zipchk = fread($fp, 2);
@@ -85,9 +92,15 @@ class Cache implements CacheInterface
     }
 
     /**
-     * @inheritdoc
+     * Persists data in the cache, uniquely referenced by a key with an optional expiration TTL time
+     * @param string $key   The key of the item to store
+     * @param mixed $value The value of the item to store, must be serializable
+     * @param null|int|DateInterval $ttl   Optional. The TTL value of this item. If no value is sent and
+     *                                     the driver supports TTL then the library may set a default value
+     *                                     for it or let the driver take care of that
+     * @return bool
      */
-    public function set($key, $value, $ttl = null)
+    public function set(string $key, mixed $value, null|int|\DateInterval $ttl = null): bool
     {
         if (!$this->config->cacheStore) {
             return false;
@@ -108,8 +121,9 @@ class Cache implements CacheInterface
     /**
      * This method looks for files older than the cache_expire set in the
      * \Imdb\Config and removes them
+     * @return void
      */
-    public function purge()
+    public function purge(): void
     {
         if (!$this->config->cacheStore || $this->config->cacheExpire == 0) {
             return;
@@ -135,39 +149,41 @@ class Cache implements CacheInterface
 
     /**
      * Replace characters the OS won't like using with the filesystem
+     * @param string $key   The key of the item to sanitise
+     * @return string
      */
-    protected function sanitiseKey($key)
+    protected function sanitiseKey(string $key): string
     {
         return str_replace(array('/', '\\', '?', '%', '*', ':', '|', '"', '<', '>'), '.', $key);
     }
 
     // Some empty functions so we match the interface. These will never be used
-    public function getMultiple($keys, $default = null)
+    public function getMultiple(iterable $keys, mixed $default = null): iterable
     {
         return [];
     }
 
-    public function clear()
+    public function clear(): bool
     {
         return false;
     }
 
-    public function delete($key)
+    public function delete(string $key): bool
     {
         return false;
     }
 
-    public function deleteMultiple($keys)
+    public function deleteMultiple(iterable $keys): bool
     {
         return false;
     }
 
-    public function has($key)
+    public function has(string $key): bool
     {
         return false;
     }
 
-    public function setMultiple($values, $ttl = null)
+    public function setMultiple(iterable $values, null|int|\DateInterval $ttl = null): bool
     {
         return false;
     }
