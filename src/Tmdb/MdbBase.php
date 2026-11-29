@@ -21,7 +21,7 @@ use Psr\SimpleCache\CacheInterface;
  */
 class MdbBase extends Config
 {
-    public $version = '1.0.5';
+    public $version = '1.0.6';
 
     protected $cache;
     protected $logger;
