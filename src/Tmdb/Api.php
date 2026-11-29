@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # TMDbAPIPHP                                    ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -23,13 +25,13 @@ class Api
     private $cache;
     private $logger;
     private $config;
-    protected $apiUrl;
+    protected string $apiUrl;
 
     /**
      * API constructor.
-     * @param string CacheInterface $cache
-     * @param string LoggerInterface $logger
-     * @param string Config $config
+     * @param CacheInterface $cache
+     * @param LoggerInterface $logger
+     * @param Config $config
      */
     public function __construct($cache, $logger, $config)
     {
@@ -46,7 +48,7 @@ class Api
      * @param bool $includeAdult include adult results or not
      * @return object|false
      */
-    public function doTextSearch($searchInputString, $searchType, $includeAdult)
+    public function doTextSearch(string $searchInputString, string $searchType, bool $includeAdult): object|false
     {
         $url = $this->apiUrl;
         $url .= '/search/';
@@ -68,7 +70,7 @@ class Api
      * @param string $externalSource input external id (imdb only)
      * @return object|false
      */
-    public function doExternalIdSearch($externalId, $externalSource)
+    public function doExternalIdSearch(string $externalId, string $externalSource): object|false
     {
         $url = $this->apiUrl;
         $url .= '/find/';
@@ -81,11 +83,11 @@ class Api
 
     /**
      * Get request for Movie, Tv and Person class
-     * @param string $tmdbId input TMDb ID
+     * @param int|string $tmdbId input TMDb ID
      * @param string $movieType input movie type like movie, tv or person
      * @return object|false
      */
-    public function doLookup($tmdbId, $movieType)
+    public function doLookup(int|string $tmdbId, string $movieType): object|false
     {
         $url = $this->apiUrl;
         $url .= '/';
@@ -119,9 +121,9 @@ class Api
      * @param string $mediaType media type like movie, tv or person
      * @param string $listName list name like popular, upcoming, topRated
      * @param int $maxPages max number of data pages to return
-     * @return array|object
+     * @return array
      */
-    public function doListLookup($mediaType, $listName, $maxPages)
+    public function doListLookup(string $mediaType, string $listName, int $maxPages): array
     {
         $page = 1;
         $queryUrl = $this->apiUrl;
@@ -143,9 +145,9 @@ class Api
      * Get request for Trending class
      * @param string $type trending type: movie, person, tv, all (default: all)
      * @param string $timeWindow time window: day, week (default: week)
-     * @return object|array
+     * @return object|array|false
      */
-    public function doListTrendingLookup($type, $timeWindow)
+    public function doListTrendingLookup(string $type, string $timeWindow): object|array|false
     {
         $url = $this->apiUrl;
         $url .= '/trending/';
@@ -157,11 +159,11 @@ class Api
 
     /**
      * Get request for Collection and Company class
-     * @param int $tmdbId input TMDb ID
+     * @param int|string $tmdbId input TMDb ID
      * @param string $type collection or company
-     * @return object|array
+     * @return object|array|false
      */
-    public function doTypeLookup($tmdbId, $type)
+    public function doTypeLookup(int|string $tmdbId, string $type): object|array|false
     {
         $url = $this->apiUrl;
         $url .= '/';
@@ -173,12 +175,12 @@ class Api
 
     /**
      * Get request for UserAccount class
-     * @param string|int $accountId input account Id
+     * @param int|string $accountId input account Id
      * @param string $listType account lookup list type: details, favorite, rated or watchlist
      * @param string $mediaType account lookup media type: movies or tv
      * @return array|object
      */
-    public function doUserAccountListLookup($accountId, $listType, $mediaType = "movies")
+    public function doUserAccountListLookup(int|string $accountId, string $listType, string $mediaType = "movies"): array|false
     {
         $page = 1;
         $url = $this->apiUrl;
@@ -205,9 +207,9 @@ class Api
      * Get request for Changes class
      * @param string $mediaType account lookup media type: movie, tv, person
      * @param int $days number of days to return, max 14 days
-     * @return array|object
+     * @return array|false
      */
-    public function doChangesLookup($mediaType = "movie", $days = 1)
+    public function doChangesLookup(string $mediaType = "movie", int $days = 1): array|false
     {
         $page = 1;
         $url = $this->apiUrl;
@@ -232,7 +234,7 @@ class Api
      * @param string $url
      * @return object|false
      */
-    public function execRequest($url)
+    public function execRequest(string $url): object|false
     {
         $request = new Request($url, $this->config);
         $request->sendRequest();
@@ -255,12 +257,12 @@ class Api
 
     /**
      * Caching return data
-     * @param string $id TMDb id from doMovieLookup(), doTvLookup() and doPersonLookup()
+     * @param int|string $id TMDb id from doMovieLookup(), doTvLookup() and doPersonLookup()
      * @param string $url exec url from doMovieLookup(), doTvLookup() and doPersonLookup()
      * @param string $ext cache filename extension
-     * @return object|array
+     * @return object|array|false
      */
-    public function setCache($id, $url, $ext = '')
+    public function setCache(int|string $id, string $url, string $ext = ''): object|array|false
     {
         $key = $id . $ext . '.json';
         $fromCache = $this->cache->get($key);
@@ -274,13 +276,13 @@ class Api
 
     /**
      * Caching return data when paging is needed
-     * @param string $id TMDb id (if available) from doChangesLookup(), doUserAccountListLookup() and doListLookup()
+     * @param int|string $id TMDb id (if available) from doChangesLookup(), doUserAccountListLookup() and doListLookup()
      * @param string $url exec url from doChangesLookup(), doUserAccountListLookup() and doListLookup()
      * @param string $ext cache filename extension
      * @param int $ext total pages to fetch
-     * @return object|array
+     * @return array
      */
-    public function setCachePaging($id, $url, $ext, $totalPages)
+    public function setCachePaging(int|string $id, string $url, string $ext, int $totalPages): array
     {
         $page = 1;
         $results = array();
@@ -301,11 +303,11 @@ class Api
 
     /**
      * Caching return data for seasons and episodes
-     * @param int $id TMDb tv show id
+     * @param int|string $id TMDb tv show id
      * @param int $totalSeasons total number of seasons
      * @return object
      */
-    public function setCacheSeasons($id, $totalSeasons)
+    public function setCacheSeasons(int|string $id, int $totalSeasons): object
     {
         $results = array();
         $key = $id . '_Seasons.json';
@@ -328,12 +330,12 @@ class Api
 
     /**
      * Create API call url for setCacheSeasons()
-     * @param int $tmdbTvId TMDb tv show id
+     * @param int|string $tmdbTvId TMDb tv show id
      * @param int $startSeason start season number
      * @param int $endSeason end season number
      * @return string
      */
-    private function doTvSeasonsLookup($tmdbTvId, $startSeason, $endSeason)
+    private function doTvSeasonsLookup(int|string $tmdbTvId, int $startSeason, int $endSeason): string
     {
         $appendUrl = $this->apiUrl;
         $appendUrl .= '/tv/';

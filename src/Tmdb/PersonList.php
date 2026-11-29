@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # TMDbAPIPHP                                    ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -20,12 +22,12 @@ use Psr\SimpleCache\CacheInterface;
 class PersonList extends MdbBase
 {
 
-    protected $popularResults = array();
+    protected array $popularResults = array();
 
     /**
-     * @param string Config $config OPTIONAL override default config
-     * @param string Logger $cache OPTIONAL override the default logger with a custom one.
-     * @param string CacheInterface $cache OPTIONAL override the default cache with any PSR-16 cache.
+     * @param Config $config OPTIONAL override default config
+     * @param Logger $cache OPTIONAL override the default logger with a custom one.
+     * @param CacheInterface $cache OPTIONAL override the default cache with any PSR-16 cache.
      */
     public function __construct(?Config $config = null, ?LoggerInterface $logger = null, ?CacheInterface $cache = null)
     {
@@ -36,7 +38,7 @@ class PersonList extends MdbBase
      * Fetch popular persons
      * @return array
      */
-    public function popular()
+    public function popular(): array
     {
         // Data request
         $resultData = $this->api->doListLookup("person", "popular", 25);
@@ -53,23 +55,17 @@ class PersonList extends MdbBase
             {
                 foreach ($data->known_for as $knownForObject) {
                     $knownFor[] = array(
-                        'id' => isset($knownForObject->id) ?
-                                      $knownForObject->id : null,
-                        'name' => isset($knownForObject->name) ?
-                                        $knownForObject->name : null
+                        'id' => $knownForObject->id ?? null,
+                        'name' => $knownForObject->name ?? null
                     );
                 }
             }
             // results array
             $this->popularResults[] = array(
-                'id' => isset($data->id) ?
-                              $data->id : null,
-                'name' => isset($data->name) ?
-                                $data->name : null,
-                'originalName' => isset($data->original_name) ?
-                                        $data->original_name : null,
-                'popularity' => isset($data->popularity) ?
-                                      $data->popularity : null,
+                'id' => $data->id ?? null,
+                'name' => $data->name ?? null,
+                'originalName' => $data->original_name ?? null,
+                'popularity' => $data->popularity ?? null,
                 'knownFor' => $knownFor,
                 'profileImgPath' => isset($data->profile_path) ?
                                           $this->config->baseImageUrl . '/' .

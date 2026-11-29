@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # TMDbAPIPHP                                    ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -27,8 +29,8 @@ class Search extends MdbBase
      *      collection
      *      multi (search within all types)
      * @return array
-     *      [0]  array()
-     *          [id]            int|string 940751
+     *      [0]  array
+     *          [id]            int 940751
      *          [name]          string Reasons
      *          [originalName]  string Reasons
      *          [date]          string 2022-06-23
@@ -46,18 +48,12 @@ class Search extends MdbBase
         foreach ($data->results as $value) {
             if ($searchType === 'movie' || (isset($value->media_type) && $value->media_type === 'movie')) {
                 $results[] = array(
-                    'id' => isset($value->id) ?
-                                  $value->id : null,
-                    'name' => isset($value->title) ?
-                                    $value->title : null,
-                    'originalName' => isset($value->original_title) ?
-                                            $value->original_title : null,
-                    'date' => isset($value->release_date) ?
-                                    $value->release_date : null,
-                    'type' => isset($value->media_type) ?
-                                    $value->media_type : 'movie',
-                    'adult' => isset($value->adult) ?
-                                     $value->adult : false,
+                    'id' => $value->id ?? null,
+                    'name' => $value->title ?? null,
+                    'originalName' => $value->original_title ?? null,
+                    'date' => $value->release_date ?? null,
+                    'type' => $value->media_type ?? 'movie',
+                    'adult' => $value->adult ?? false,
                     'imgUrl' => isset($value->poster_path) ?
                                       $this->config->baseImageUrl . '/' .
                                       $this->config->posterImageSize .
@@ -65,16 +61,11 @@ class Search extends MdbBase
                 );
             } elseif ($searchType === 'person'|| (isset($value->media_type) && $value->media_type === 'person')) {
                 $results[] = array(
-                    'id' => isset($value->id) ?
-                                  $value->id : null,
-                    'name' => isset($value->name) ?
-                                    $value->name : null,
-                    'originalName' => isset($value->original_name) ?
-                                            $value->original_name : null,
-                    'type' => isset($value->media_type) ?
-                                    $value->media_type : 'person',
-                    'adult' => isset($value->adult) ?
-                                     $value->adult : false,
+                    'id' => $value->id ?? null,
+                    'name' => $value->name ?? null,
+                    'originalName' => $value->original_name ?? null,
+                    'type' => $value->media_type ?? 'person',
+                    'adult' => $value->adult ?? false,
                     'imgUrl' => isset($value->profile_path) ?
                                       $this->config->baseImageUrl . '/' .
                                       $this->config->profileImageSize .
@@ -82,18 +73,12 @@ class Search extends MdbBase
                 );
             } elseif ($searchType === 'tv'|| (isset($value->media_type) && $value->media_type === 'tv')) {
                 $results[] = array(
-                    'id' => isset($value->id) ?
-                                  $value->id : null,
-                    'name' => isset($value->name) ?
-                                    $value->name : null,
-                    'originalName' => isset($value->original_name) ?
-                                            $value->original_name : null,
-                    'type' => isset($value->media_type) ?
-                                    $value->media_type : 'tv',
-                    'adult' => isset($value->adult) ?
-                                     $value->adult : false,
-                    'date' => isset($value->first_air_date) ?
-                                    $value->first_air_date : null,
+                    'id' => $value->id ?? null,
+                    'name' => $value->name ?? null,
+                    'originalName' => $value->original_name ?? null,
+                    'type' => $value->media_type ?? 'tv',
+                    'adult' => $value->adult ?? false,
+                    'date' => $value->first_air_date ?? null,
                     'imgUrl' => isset($value->poster_path) ?
                                       $this->config->baseImageUrl . '/' .
                                       $this->config->posterImageSize .
@@ -101,19 +86,14 @@ class Search extends MdbBase
                 );
             } elseif ($searchType === 'keyword'|| (isset($value->media_type) && $value->media_type === 'keyword')) {
                 $results[] = array(
-                    'id' => isset($value->id) ?
-                                  $value->id : null,
-                    'name' => isset($value->name) ?
-                                    $value->name : null
+                    'id' => $value->id ?? null,
+                    'name' => $value->name ?? null
                 );
             } elseif ($searchType === 'company'|| (isset($value->media_type) && $value->media_type === 'company')) {
                 $results[] = array(
-                    'id' => isset($value->id) ?
-                                  $value->id : null,
-                    'name' => isset($value->name) ?
-                                    $value->name : null,
-                    'originCountry' => isset($value->origin_country) ?
-                                             $value->origin_country : null,
+                    'id' => $value->id ?? null,
+                    'name' => $value->name ?? null,
+                    'originCountry' => $value->origin_country ?? null,
                     'imgUrl' => isset($value->logo_path) ?
                                       $this->config->baseImageUrl . '/' .
                                       $this->config->logoImageSize .
@@ -121,14 +101,10 @@ class Search extends MdbBase
                 );
             } elseif ($searchType === 'collection'|| (isset($value->media_type) && $value->media_type === 'collection')) {
                 $results[] = array(
-                    'id' => isset($value->id) ?
-                                  $value->id : null,
-                    'name' => isset($value->name) ?
-                                    $value->name : null,
-                    'originalName' => isset($value->original_name) ?
-                                            $value->original_name : null,
-                    'adult' => isset($value->adult) ?
-                                     $value->adult : false,
+                    'id' => $value->id ?? null,
+                    'name' => $value->name ?? null,
+                    'originalName' => $value->original_name ?? null,
+                    'adult' => $value->adult ?? false,
                     'imgUrl' => isset($value->poster_path) ?
                                       $this->config->baseImageUrl . '/' .
                                       $this->config->posterImageSize .

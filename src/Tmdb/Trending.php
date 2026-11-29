@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # TMDbAPIPHP                                    ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -20,12 +22,12 @@ use Psr\SimpleCache\CacheInterface;
 class Trending extends MdbBase
 {
 
-    protected $trendingResults = array();
+    protected array $trendingResults = array();
 
     /**
-     * @param string Config $config OPTIONAL override default config
-     * @param string Logger $cache OPTIONAL override the default logger with a custom one.
-     * @param string CacheInterface $cache OPTIONAL override the default cache with any PSR-16 cache.
+     * @param Config $config OPTIONAL override default config
+     * @param Logger $cache OPTIONAL override the default logger with a custom one.
+     * @param CacheInterface $cache OPTIONAL override the default cache with any PSR-16 cache.
      */
     public function __construct(?Config $config = null, ?LoggerInterface $logger = null, ?CacheInterface $cache = null)
     {
@@ -38,7 +40,7 @@ class Trending extends MdbBase
      * @param string $timeWindow time window: day, week (default: week)
      * @return array
      */
-    public function trending($type = "all", $timeWindow = "week")
+    public function trending(string $type = "all", string $timeWindow = "week"): array
     {
         // Data request
         $resultData = $this->api->doListTrendingLookup($type, $timeWindow);
@@ -48,15 +50,11 @@ class Trending extends MdbBase
         foreach ($resultData->results as $value) {
             if (isset($value->media_type) && $value->media_type === 'movie') {
                 $this->trendingResults[] = array(
-                    'id' => isset($value->id) ?
-                                  $value->id : null,
-                    'name' => isset($value->title) ?
-                                    $value->title : null,
-                    'originalName' => isset($value->original_title) ?
-                                            $value->original_title : null,
-                    'date' => isset($value->release_date) ?
-                                    $value->release_date : null,
-                    'type' => $value->media_type,
+                    'id' => $value->id ?? null,
+                    'name' => $value->title ?? null,
+                    'originalName' => $value->original_title ?? null,
+                    'date' => $value->release_date ?? null,
+                    'type' => $value->media_type ?? 'unknown',
                     'imgUrl' => isset($value->poster_path) ?
                                       $this->config->baseImageUrl . '/' .
                                       $this->config->posterImageSize .
@@ -64,13 +62,10 @@ class Trending extends MdbBase
                 );
             } elseif (isset($value->media_type) && $value->media_type === 'person') {
                 $this->trendingResults[] = array(
-                    'id' => isset($value->id) ?
-                                  $value->id : null,
-                    'name' => isset($value->name) ?
-                                    $value->name : null,
-                    'originalName' => isset($value->original_name) ?
-                                            $value->original_name : null,
-                    'type' => $value->media_type,
+                    'id' => $value->id ?? null,
+                    'name' => $value->name ?? null,
+                    'originalName' => $value->original_name ?? null,
+                    'type' => $value->media_type ?? 'unknown',
                     'imgUrl' => isset($value->profile_path) ?
                                       $this->config->baseImageUrl . '/' .
                                       $this->config->profileImageSize .
@@ -78,15 +73,11 @@ class Trending extends MdbBase
                 );
             } elseif (isset($value->media_type) && $value->media_type === 'tv') {
                 $this->trendingResults[] = array(
-                    'id' => isset($value->id) ?
-                                  $value->id : null,
-                    'name' => isset($value->name) ?
-                                    $value->name : null,
-                    'originalName' => isset($value->original_name) ?
-                                            $value->original_name : null,
-                    'type' => $value->media_type,
-                    'date' => isset($value->first_air_date) ?
-                                    $value->first_air_date : null,
+                    'id' => $value->id ?? null,
+                    'name' => $value->name ?? null,
+                    'originalName' => $value->original_name ?? null,
+                    'type' => $value->media_type ?? 'unknown',
+                    'date' => $value->first_air_date ?? null,
                     'imgUrl' => isset($value->poster_path) ?
                                       $this->config->baseImageUrl . '/' .
                                       $this->config->posterImageSize .

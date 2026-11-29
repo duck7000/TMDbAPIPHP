@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # TMDbAPIPHP                                    ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -20,12 +22,12 @@ use Psr\SimpleCache\CacheInterface;
 class Collection extends MdbBase
 {
 
-    protected $collectionResults = array();
+    protected array $collectionResults = array();
 
     /**
-     * @param string Config $config OPTIONAL override default config
-     * @param string Logger $cache OPTIONAL override the default logger with a custom one.
-     * @param string CacheInterface $cache OPTIONAL override the default cache with any PSR-16 cache.
+     * @param Config $config OPTIONAL override default config
+     * @param Logger $cache OPTIONAL override the default logger with a custom one.
+     * @param CacheInterface $cache OPTIONAL override the default cache with any PSR-16 cache.
      */
     public function __construct(?Config $config = null, ?LoggerInterface $logger = null, ?CacheInterface $cache = null)
     {
@@ -37,7 +39,7 @@ class Collection extends MdbBase
      * @param int $tmdbId input TMDb collection ID
      * @return array
      */
-    public function fetchCollection($tmdbId)
+    public function fetchCollection(int $tmdbId): array
     {
         // Data request
         $resultData = $this->api->doTypeLookup($tmdbId, "collection");
@@ -53,32 +55,23 @@ class Collection extends MdbBase
         {
             foreach ($resultData->parts as $item) {
                 $parts[] = array(
-                    'id' => isset($item->id) ?
-                                  $item->id : null,
-                    'title' => isset($item->title) ?
-                                     $item->title : null,
-                    'originalTitle' => isset($item->original_title) ?
-                                             $item->original_title : null,
-                    'overview' => isset($item->overview) ?
-                                        $item->overview : null,
+                    'id' => $item->id ?? null,
+                    'title' => $item->title ?? null,
+                    'originalTitle' => $item->original_title ?? null,
+                    'overview' => $item->overview ?? null,
                     'imgUrl' => isset($item->poster_path) ?
                                       $this->config->baseImageUrl . '/' .
                                       $this->config->posterImageSize .
                                       $item->poster_path : null,
-                    'releaseDate' => isset($item->release_date) ?
-                                           $item->release_date : null,
-                    'mediaType' => isset($item->media_type) ?
-                                         $item->media_type : null
+                    'releaseDate' => $item->release_date ?? null,
+                    'mediaType' => $item->media_type ?? null
                 );
             }
         }
         $this->collectionResults = array(
-            'collectionId' => isset($resultData->id) ?
-                                    $resultData->id : null,
-            'collectionName' => isset($resultData->name) ?
-                                      $resultData->name : null,
-            'collectionOverview' => isset($resultData->overview) ?
-                                          $resultData->overview : null,
+            'collectionId' => $resultData->id ?? null,
+            'collectionName' => $resultData->name ?? null,
+            'collectionOverview' => $resultData->overview ?? null,
             'collectionImgUrl' => isset($resultData->poster_path) ?
                                         $this->config->baseImageUrl . '/' .
                                         $this->config->posterImageSize .

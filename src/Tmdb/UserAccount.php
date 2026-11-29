@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # TMDbAPIPHP                                    ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -20,16 +22,16 @@ use Psr\SimpleCache\CacheInterface;
 class UserAccount extends MdbBase
 {
 
-    protected $details = array();
-    protected $lists = array();
+    protected array $details = array();
+    protected array $lists = array();
 
     /**
-     * @param string|int $id TMDb account id
-     * @param string Config $config OPTIONAL override default config
-     * @param string Logger $cache OPTIONAL override the default logger with a custom one.
-     * @param string CacheInterface $cache OPTIONAL override the default cache with any PSR-16 cache.
+     * @param int $id TMDb account id
+     * @param Config $config OPTIONAL override default config
+     * @param Logger $cache OPTIONAL override the default logger with a custom one.
+     * @param CacheInterface $cache OPTIONAL override the default cache with any PSR-16 cache.
      */
-    public function __construct(string $id, ?Config $config = null, ?LoggerInterface $logger = null, ?CacheInterface $cache = null)
+    public function __construct(int $id, ?Config $config = null, ?LoggerInterface $logger = null, ?CacheInterface $cache = null)
     {
         parent::__construct($config, $logger, $cache);
         $this->setid($id);
@@ -39,7 +41,7 @@ class UserAccount extends MdbBase
      * Fetch user account details
      * @return array
      */
-    public function details()
+    public function details(): array
     {
         // Data request
         $resultData = $this->api->doUserAccountListLookup($this->tmdbID, "details");
@@ -47,12 +49,9 @@ class UserAccount extends MdbBase
             return $this->details;
         }
         $this->details = array(
-            'id' => isset($resultData->id) ?
-                          $resultData->id : null,
-            'name' => isset($resultData->name) ?
-                            $resultData->name : null,
-            'username' => isset($resultData->username) ?
-                                $resultData->username : null
+            'id' => $resultData->id ?? null,
+            'name' => $resultData->name ?? null,
+            'username' => $resultData->username ?? null
         );
         return $this->details;
     }
@@ -61,7 +60,7 @@ class UserAccount extends MdbBase
      * Get a users list of custom lists.
      * @return array
      */
-    public function lists()
+    public function lists(): array
     {
         // Data request
         $resultListData = $this->api->doUserAccountListLookup($this->tmdbID, "lists");
@@ -70,18 +69,12 @@ class UserAccount extends MdbBase
         }
         foreach ($resultListData as $resultData) {
             $this->lists[] = array(
-                'id' => isset($resultData->id) ?
-                              $resultData->id : null,
-                'name' => isset($resultData->name) ?
-                                $resultData->name : null,
-                'description' => isset($resultData->description) ?
-                                       $resultData->description : null,
-                'favoriteCount' => isset($resultData->favorite_count) ?
-                                         $resultData->favorite_count : null,
-                'itemCount' => isset($resultData->item_count) ?
-                                     $resultData->item_count : null,
-                'listType' => isset($resultData->list_type) ?
-                                    $resultData->list_type : null,
+                'id' => $resultData->id ?? null,
+                'name' => $resultData->name ?? null,
+                'description' => $resultData->description ?? null,
+                'favoriteCount' => $resultData->favorite_count ?? null,
+                'itemCount' => $resultData->item_count ?? null,
+                'listType' => $resultData->list_type ?? null,
                 'posterImgPath' => isset($resultData->poster_path) ?
                                          $this->config->baseImageUrl . '/' .
                                          $this->config->posterImageSize .
@@ -95,7 +88,7 @@ class UserAccount extends MdbBase
      * Get user favorite movies
      * @return array
      */
-    public function favoriteMovie()
+    public function favoriteMovie(): array
     {
         return $this->userList($this->tmdbID, "favorite", "movies");
     }
@@ -104,7 +97,7 @@ class UserAccount extends MdbBase
      * Get user favorite tv shows
      * @return array
      */
-    public function favoriteTv()
+    public function favoriteTv(): array
     {
         return $this->userList($this->tmdbID, "favorite", "tv");
     }
@@ -113,7 +106,7 @@ class UserAccount extends MdbBase
      * Get user rated movies
      * @return array
      */
-    public function ratedMovie()
+    public function ratedMovie(): array
     {
         return $this->userList($this->tmdbID, "rated", "movies");
     }
@@ -122,7 +115,7 @@ class UserAccount extends MdbBase
      * Get user rated tv shows
      * @return array
      */
-    public function ratedTv()
+    public function ratedTv(): array
     {
         return $this->userList($this->tmdbID, "rated", "tv");
     }
@@ -131,7 +124,7 @@ class UserAccount extends MdbBase
      * Get user watchlist movies
      * @return array
      */
-    public function watchlistMovie()
+    public function watchlistMovie(): array
     {
         return $this->userList($this->tmdbID, "watchlist", "movies");
     }
@@ -140,19 +133,19 @@ class UserAccount extends MdbBase
      * Get user watchlist tv shows
      * @return array
      */
-    public function watchlistTv()
+    public function watchlistTv(): array
     {
         return $this->userList($this->tmdbID, "watchlist", "tv");
     }
 
     /**
      * Fetch data for user lists
-     * @param string|int $id input account Id
+     * @param int $id input account Id
      * @param string $listType account lookup list type: details, favorite, rated, watchlist
      * @param string $mediaType account lookup media type: movies, tv
      * @return array
      */
-    private function userList($id, $listType, $mediaType)
+    private function userList(int $id, string $listType, string $mediaType): array
     {
         $results = array();
         $listData = $this->api->doUserAccountListLookup($id, $listType, $mediaType);
@@ -162,20 +155,13 @@ class UserAccount extends MdbBase
         foreach ($listData as $data) {
             if ($mediaType == 'movies') {
                 $results[] = array(
-                    'id' => isset($data->id) ?
-                                  $data->id : null,
-                    'title' => isset($data->title) ?
-                                     $data->title : null,
-                    'originalTitle' => isset($data->original_title) ?
-                                             $data->original_title : null,
-                    'releaseDate' => isset($data->release_date) ?
-                                           $data->release_date : null,
-                    'popularity' => isset($data->popularity) ?
-                                          $data->popularity : null,
-                    'voteCount' => isset($data->vote_count) ?
-                                         $data->vote_count : null,
-                    'voteAverage' => isset($data->vote_average) ?
-                                           $data->vote_average : null,
+                    'id' => $data->id ?? null,
+                    'title' => $data->title ?? null,
+                    'originalTitle' => $data->original_title ?? null,
+                    'releaseDate' => $data->release_date ?? null,
+                    'popularity' => $data->popularity ?? null,
+                    'voteCount' => $data->vote_count ?? null,
+                    'voteAverage' => $data->vote_average ?? null,
                     'posterImgPath' => isset($data->poster_path) ?
                                              $this->config->baseImageUrl . '/' .
                                              $this->config->posterImageSize .
@@ -183,20 +169,13 @@ class UserAccount extends MdbBase
                 );
             } else {
                 $results[] = array(
-                    'id' => isset($data->id) ?
-                                  $data->id : null,
-                    'name' => isset($data->name) ?
-                                    $data->name : null,
-                    'originalName' => isset($data->original_name) ?
-                                            $data->original_name : null,
-                    'firstAirDate' => isset($data->first_air_date) ?
-                                            $data->first_air_date : null,
-                    'popularity' => isset($data->popularity) ?
-                                          $data->popularity : null,
-                    'voteCount' => isset($data->vote_count) ?
-                                         $data->vote_count : null,
-                    'voteAverage' => isset($data->vote_average) ?
-                                           $data->vote_average : null,
+                    'id' => $data->id ?? null,
+                    'name' => $data->name ?? null,
+                    'originalName' => $data->original_name ?? null,
+                    'firstAirDate' => $data->first_air_date ?? null,
+                    'popularity' => $data->popularity ?? null,
+                    'voteCount' => $data->vote_count ?? null,
+                    'voteAverage' => $data->vote_average ?? null,
                     'posterImgPath' => isset($data->poster_path) ?
                                              $this->config->baseImageUrl . '/' .
                                              $this->config->posterImageSize .

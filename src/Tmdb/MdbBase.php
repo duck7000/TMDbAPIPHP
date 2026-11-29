@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # TMDbAPIPHP                                    ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -19,18 +21,18 @@ use Psr\SimpleCache\CacheInterface;
  */
 class MdbBase extends Config
 {
-    public $version = '1.0.4';
+    public $version = '1.0.5';
 
     protected $cache;
     protected $logger;
     protected $config;
     protected $api;
-    protected $tmdbID;
+    protected int $tmdbID;
 
     /**
-     * @param string Config $config OPTIONAL override default config
-     * @param string LoggerInterface $logger OPTIONAL override default logger `\Imdb\Logger` with a custom one
-     * @param string CacheInterface $cache OPTIONAL override the default cache with any PSR-16 cache.
+     * @param Config $config OPTIONAL override default config
+     * @param LoggerInterface $logger OPTIONAL override default logger `\Imdb\Logger` with a custom one
+     * @param CacheInterface $cache OPTIONAL override the default cache with any PSR-16 cache.
      * @throws exception
      */
     public function __construct(?Config $config = null, ?LoggerInterface $logger = null, ?CacheInterface $cache = null)
@@ -48,21 +50,21 @@ class MdbBase extends Config
 
     /**
      * Retrieve the TMDb ID
-     * @return string id TMDbID currently used
+     * @return int
      */
-    public function tmdbid()
+    public function tmdbid(): int
     {
         return $this->tmdbID;
     }
 
     /**
      * Set and validate the TMDb ID
-     * @param string id TMDb ID
+     * @param int $id
      * @return void
      */
-    protected function setid($id)
+    protected function setid(int $id): void
     {
-        if (is_numeric($id)) {
+        if (is_int($id)) {
             $this->tmdbID = $id;
         } else {
             $this->debugScalar("<BR>setid: Invalid TMDB ID '$id'!<BR>");
@@ -74,7 +76,7 @@ class MdbBase extends Config
      * @param string $countyryCode input country code like US
      * @return string|false
      */
-    protected function countryCodeToName($countyryCode)
+    protected function countryCodeToName(string $countyryCode): string|false
     {
         $countryList = [
         'AF' => 'Afghanistan',

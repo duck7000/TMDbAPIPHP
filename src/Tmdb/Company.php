@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # TMDbAPIPHP                                    ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -20,12 +22,12 @@ use Psr\SimpleCache\CacheInterface;
 class Company extends MdbBase
 {
 
-    protected $companyResults = array();
+    protected array $companyResults = array();
 
     /**
-     * @param string Config $config OPTIONAL override default config
-     * @param string Logger $cache OPTIONAL override the default logger with a custom one.
-     * @param string CacheInterface $cache OPTIONAL override the default cache with any PSR-16 cache.
+     * @param Config $config OPTIONAL override default config
+     * @param Logger $cache OPTIONAL override the default logger with a custom one.
+     * @param CacheInterface $cache OPTIONAL override the default cache with any PSR-16 cache.
      */
     public function __construct(?Config $config = null, ?LoggerInterface $logger = null, ?CacheInterface $cache = null)
     {
@@ -33,11 +35,11 @@ class Company extends MdbBase
     }
 
     /**
-     * Fetch company info based on a company Id found by Search class
+     * Fetch company info based on a company Id
      * @param int $tmdbId input TMDb company ID
      * @return array
      */
-    public function fetchCompany($tmdbId)
+    public function fetchCompany(int $tmdbId): array
     {
         // Data request
         $resultData = $this->api->doTypeLookup($tmdbId, "company");
@@ -45,20 +47,13 @@ class Company extends MdbBase
             return $this->companyResults;
         }
         $this->companyResults = array(
-            'id' => isset($resultData->id) ?
-                          $resultData->id : null,
-            'name' => isset($resultData->name) ?
-                            $resultData->name : null,
-            'description' => isset($resultData->description) ?
-                                   $resultData->description : null,
-            'headquarters' => isset($resultData->headquarters) ?
-                                    $resultData->headquarters : null,
-            'homepage' => isset($resultData->homepage) ?
-                                $resultData->homepage : null,
-            'originCountry' => isset($resultData->origin_country) ?
-                                     $resultData->origin_country : null,
-            'parentCompany' => isset($resultData->parent_company) ?
-                                     $resultData->parent_company : null,
+            'id' => $resultData->id ?? null,
+            'name' => $resultData->name ?? null,
+            'description' => $resultData->description ?? null,
+            'headquarters' => $resultData->headquarters ?? null,
+            'homepage' => $resultData->homepage ?? null,
+            'originCountry' => $resultData->origin_country ?? null,
+            'parentCompany' => $resultData->parent_company ?? null,
             'logoImgUrl' => isset($resultData->logo_path) ?
                                   $this->config->baseImageUrl . '/' .
                                   $this->config->logoImageSize .

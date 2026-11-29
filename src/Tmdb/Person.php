@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # TMDbAPIPHP                                    ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -21,31 +23,14 @@ class Person extends MdbBase
 {
 
     protected $results = array();
-    protected $tmdbId = null;
-    protected $imdbId = null;
-    protected $wikidataId = null;
-    protected $name = null;
-    protected $adult = true;
-    protected $gender;
-    protected $biography = null;
-    protected $birthday = null;
-    protected $deathday = null;
-    protected $homepage = null;
-    protected $popularity = null;
-    protected $placeOfBirth = null;
-    protected $knownForDepartment = null;
-    protected $profileImgPath = null;
-    protected $alsoKnownAs = array();
-    protected $cast = array();
-    protected $crew = array();
 
     /**
-     * @param string $id TMDb person id
-     * @param string Config $config OPTIONAL override default config
-     * @param string Logger $cache OPTIONAL override the default logger with a custom one.
-     * @param string CacheInterface $cache OPTIONAL override the default cache with any PSR-16 cache.
+     * @param int $id TMDb person id
+     * @param Config $config OPTIONAL override default config
+     * @param Logger $cache OPTIONAL override the default logger with a custom one.
+     * @param CacheInterface $cache OPTIONAL override the default cache with any PSR-16 cache.
      */
-    public function __construct(string|int $id, ?Config $config = null, ?LoggerInterface $logger = null, ?CacheInterface $cache = null)
+    public function __construct(int $id, ?Config $config = null, ?LoggerInterface $logger = null, ?CacheInterface $cache = null)
     {
         parent::__construct($config, $logger, $cache);
         $this->setid($id);
@@ -63,37 +48,8 @@ class Person extends MdbBase
         if (empty($data) || empty((array) $data)) {
             return $this->results;
         }
-        $this->tmdbId = isset($data->id) ?
-                              $data->id : null;
-        $this->imdbId = isset($data->imdb_id) ?
-                              $data->imdb_id : null;
-        $this->wikidataId = isset($data->external_ids->wikidata_id) ?
-                                  $data->external_ids->wikidata_id : null;
-        $this->name = isset($data->name) ?
-                            $data->name : null;
-        $this->adult = isset($data->adult) ?
-                             $data->adult : true;
-        $this->gender = isset($data->gender) ?
-                              $this->genderIdToName($data->gender) : 'Not set / not specified';
-        $this->biography = isset($data->biography) ?
-                                 $data->biography : null;
-        $this->birthday = isset($data->birthday) ?
-                                $data->birthday : null;
-        $this->deathday = isset($data->deathday) ?
-                                $data->deathday : null;
-        $this->homepage = isset($data->homepage) ?
-                                $data->homepage : null;
-        $this->popularity = isset($data->popularity) ?
-                                  $data->popularity : null;
-        $this->placeOfBirth = isset($data->place_of_birth) ?
-                                    $data->place_of_birth : null;
-        $this->knownForDepartment = isset($data->known_for_department) ?
-                                          $data->known_for_department : null;
-        $this->profileImgPath = isset($data->profile_path) ?
-                                      $this->config->baseImageUrl . '/' .
-                                      $this->config->profileImageSize .
-                                      $data->profile_path : null;
         // also known as
+        $alsoKnownAsResults = array();
         if (isset($data->also_known_as) &&
             is_array($data->also_known_as) &&
             count($data->also_known_as) > 0
@@ -101,90 +57,96 @@ class Person extends MdbBase
         {
             foreach ($data->also_known_as as $alsoKnownAs) {
                 if (!empty($alsoKnownAs)) {
-                    $this->alsoKnownAs[] = $alsoKnownAs;
+                    $alsoKnownAsResults[] = $alsoKnownAs;
                 }
             }
         }
-        //additional input methods
-        // credits cast
+        // credits as cast
+        $castResults = array();
         if (isset($data->combined_credits->cast) &&
             is_array($data->combined_credits->cast) &&
             count($data->combined_credits->cast) > 0
            )
         {
             foreach ($data->combined_credits->cast as $cast) {
-                $this->cast[] = array(
-                    'id' => isset($cast->id) ?
-                                  $cast->id : null,
-                    'title' => isset($cast->title) ?
-                                     $cast->title : null,
-                    'originalTitle' => isset($cast->original_title) ?
-                                             $cast->original_title : null,
+                if (isset($cast->media_type) && $cast->media_type === 'tv') {
+                    $title = $cast->name ?? null;
+                    $originalTitle = $cast->original_name ?? null;
+                } else {
+                    $title = $cast->title ?? null;
+                    $originalTitle = $cast->original_title ?? null;
+                }
+                $castResults[] = array(
+                    'id' => $cast->id ?? null,
+                    'title' => $title,
+                    'originalTitle' => $originalTitle,
                     'imgPosterPath' => isset($cast->poster_path) ?
                                              $this->config->baseImageUrl . '/' .
                                              $this->config->posterImageSize .
                                              $cast->poster_path : null,
-                    'character' => isset($cast->character) ?
-                                         $cast->character : null,
-                    'creditId' => isset($cast->credit_id) ?
-                                        $cast->credit_id : null,
-                    'releaseDate' => isset($cast->release_date) ?
-                                           $cast->release_date : null,
-                    'mediaType' => isset($cast->media_type) ?
-                                         $cast->media_type : null
+                    'character' => $cast->character ?? null,
+                    'creditId' => $cast->credit_id ?? null,
+                    'releaseDate' => $cast->release_date ?? null,
+                    'mediaType' => $cast->media_type ?? null
                 );
             }
         }
-        // credits crew
+        // credits as crew
+        $crewResults = array();
         if (isset($data->combined_credits->crew) &&
             is_array($data->combined_credits->crew) &&
             count($data->combined_credits->crew) > 0
            )
         {
             foreach ($data->combined_credits->crew as $crew) {
+                if (isset($crew->media_type) && $crew->media_type === 'tv') {
+                    $title = $crew->name ?? null;
+                    $originalTitle = $crew->original_name ?? null;
+                } else {
+                    $title = $crew->title ?? null;
+                    $originalTitle = $crew->original_title ?? null;
+                }
                 $type = isset($crew->department) ?
                               lcfirst(str_replace(' ', '', $crew->department)) : 'Uncategorized';
-                $this->crew[$type][] = array(
-                    'id' => isset($crew->id) ?
-                                  $crew->id : null,
-                    'title' => isset($crew->title) ?
-                                     $crew->title : null,
-                    'originalTitle' => isset($crew->original_title) ?
-                                             $crew->original_title : null,
+                $crewResults[$type][] = array(
+                    'id' => $crew->id ?? null,
+                    'title' => $title,
+                    'originalTitle' => $originalTitle,
                     'imgPath' => isset($crew->poster_path) ?
                                        $this->config->baseImageUrl . '/' .
                                        $this->config->posterImageSize .
                                        $crew->poster_path : null,
-                    'creditId' => isset($crew->credit_id) ?
-                                        $crew->credit_id : null,
-                    'job' => isset($crew->job) ?
-                                   $crew->job : null,
-                    'releaseDate' => isset($crew->release_date) ?
-                                           $crew->release_date : null,
-                    'mediaType' => isset($crew->media_type) ?
-                                         $crew->media_type : null
+                    'creditId' => $crew->credit_id ?? null,
+                    'job' => $crew->job ?? null,
+                    'releaseDate' => $crew->release_date ?? null,
+                    'mediaType' => $crew->media_type ?? null
                 );
             }
         }
+        $profileImgPath = isset($data->profile_path) ?
+                                $this->config->baseImageUrl . '/' .
+                                $this->config->profileImageSize .
+                                $data->profile_path : null;
         // results array
         $this->results = array(
-            'id' => $this->tmdbId,
-            'imdbId' => $this->imdbId,
-            'wikidataId' => $this->wikidataId,
-            'name' => $this->name,
-            'adult' => $this->adult,
-            'gender' => $this->gender,
-            'biography' => $this->biography,
-            'birthday' => $this->birthday,
-            'deathday' => $this->deathday,
-            'homepage' => $this->homepage,
-            'popularity' => $this->popularity,
-            'placeOfBirth' => $this->placeOfBirth,
-            'knownForDepartment' => $this->knownForDepartment,
-            'profileImgPath' => $this->profileImgPath,
-            'alsoKnownAs' => $this->alsoKnownAs,
-            'cast' => $this->cast,
-            'crew' => $this->crew
+            'id' => $data->id ?? null,
+            'imdbId' => $data->imdb_id ?? null,
+            'wikidataId' => $data->external_ids->wikidata_id ?? null,
+            'name' => $data->name ?? null,
+            'adult' => $data->adult ?? true,
+            'gender' => isset($data->gender) ?
+                              $this->genderIdToName($data->gender) : 'Not set / not specified',
+            'biography' => $data->biography ?? null,
+            'birthday' => $data->birthday ?? null,
+            'deathday' => $data->deathday ?? null,
+            'homepage' => $data->homepage ?? null,
+            'popularity' => $data->popularity ?? 0.0,
+            'placeOfBirth' => $data->place_of_birth ?? null,
+            'knownForDepartment' => $data->known_for_department ?? null,
+            'profileImgPath' => $profileImgPath,
+            'alsoKnownAs' => $alsoKnownAsResults,
+            'cast' => $castResults,
+            'crew' => $crewResults
         );
         return $this->results;
     }
@@ -197,10 +159,10 @@ class Person extends MdbBase
     public function genderIdToName(int $genderId): string
     {
         $ar = array(
-            '0' => 'Not set / not specified',
-            '1' => 'Female',
-            '2' => 'Male',
-            '3' => 'Non-binary'
+            0 => 'Not set / not specified',
+            1 => 'Female',
+            2 => 'Male',
+            3 => 'Non-binary'
         );
         if (isset($ar[$genderId])) {
             return $ar[$genderId];

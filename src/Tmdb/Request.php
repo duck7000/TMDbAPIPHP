@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 #############################################################################
 # TMDbAPIPHP                                    ed (github user: duck7000)  #
 # written by ed (github user: duck7000)                                     #
@@ -18,7 +20,7 @@ class Request
 {
     private $ch;
     private $page;
-    private $responseHeaders = array();
+    private array $responseHeaders = array();
     private $config;
 
     /**
@@ -47,7 +49,7 @@ class Request
      * Send a request to the website
      * @return bool
      */
-    public function sendRequest()
+    public function sendRequest(): bool
     {
         $this->responseHeaders = array();
         $this->page = curl_exec($this->ch);
@@ -61,7 +63,7 @@ class Request
      * Get the Response body
      * @return string
      */
-    public function getResponseBody()
+    public function getResponseBody(): string
     {
         return $this->page;
     }
@@ -70,7 +72,7 @@ class Request
      * HTTP status code of the last response
      * @return int|null
      */
-    public function getStatus()
+    public function getStatus(): ?int
     {
         $headers = $this->getLastResponseHeaders();
         if (empty($headers[0])) {
@@ -86,7 +88,7 @@ class Request
      * Get last response headers
      * @return array
      */
-    public function getLastResponseHeaders()
+    public function getLastResponseHeaders(): array
     {
         return $this->responseHeaders;
     }
@@ -97,7 +99,7 @@ class Request
      * @param string $str
      * @return int
      */
-    private function callbackCurloptHeaderFunction($ch, $str)
+    private function callbackCurloptHeaderFunction(object $ch, string $str): int
     {
         $len = strlen($str);
         if ($len) {
