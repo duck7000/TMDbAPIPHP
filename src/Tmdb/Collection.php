@@ -43,26 +43,28 @@ class Collection extends MdbBase
     {
         // Data request
         $resultData = $this->api->doTypeLookup($tmdbId, "collection");
-        if (empty($resultData) || empty((array) $resultData)) {
+        if (
+            empty($resultData)
+            || empty((array) $resultData)
+        ) {
             return $this->collectionResults;
         }
         // collection parts
         $parts = array();
-        if (isset($resultData->parts) &&
-            is_array($resultData->parts) &&
-            count($resultData->parts) > 0
-           )
-        {
+        if (
+            isset($resultData->parts)
+            && is_array($resultData->parts)
+            && count($resultData->parts) > 0
+        ) {
             foreach ($resultData->parts as $item) {
                 $parts[] = array(
                     'id' => $item->id ?? null,
                     'title' => $item->title ?? null,
                     'originalTitle' => $item->original_title ?? null,
                     'overview' => $item->overview ?? null,
-                    'imgUrl' => isset($item->poster_path) ?
-                                      $this->config->baseImageUrl . '/' .
-                                      $this->config->posterImageSize .
-                                      $item->poster_path : null,
+                    'imgUrl' => isset($item->poster_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $item->poster_path
+                        : null,
                     'releaseDate' => $item->release_date ?? null,
                     'mediaType' => $item->media_type ?? null
                 );
@@ -72,10 +74,9 @@ class Collection extends MdbBase
             'collectionId' => $resultData->id ?? null,
             'collectionName' => $resultData->name ?? null,
             'collectionOverview' => $resultData->overview ?? null,
-            'collectionImgUrl' => isset($resultData->poster_path) ?
-                                        $this->config->baseImageUrl . '/' .
-                                        $this->config->posterImageSize .
-                                        $resultData->poster_path : null,
+            'collectionImgUrl' => isset($resultData->poster_path)
+                ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $resultData->poster_path
+                : null,
             'collectionParts' => $parts
         );
         return $this->collectionResults;

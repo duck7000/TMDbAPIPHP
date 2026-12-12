@@ -43,7 +43,10 @@ class Company extends MdbBase
     {
         // Data request
         $resultData = $this->api->doTypeLookup($tmdbId, "company");
-        if (empty($resultData) || empty((array) $resultData)) {
+        if (
+            empty($resultData)
+            || empty((array) $resultData)
+        ) {
             return $this->companyResults;
         }
         $this->companyResults = array(
@@ -54,10 +57,9 @@ class Company extends MdbBase
             'homepage' => $resultData->homepage ?? null,
             'originCountry' => $resultData->origin_country ?? null,
             'parentCompany' => $resultData->parent_company ?? null,
-            'logoImgUrl' => isset($resultData->logo_path) ?
-                                  $this->config->baseImageUrl . '/' .
-                                  $this->config->logoImageSize .
-                                  $resultData->logo_path : null
+            'logoImgUrl' => isset($resultData->logo_path)
+                ? $this->config->baseImageUrl . '/' . $this->config->logoImageSize . $resultData->logo_path
+                : null
         );
         return $this->companyResults;
     }
