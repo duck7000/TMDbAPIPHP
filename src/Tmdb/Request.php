@@ -115,7 +115,13 @@ class Request
     public function getRedirect()
     {
         $status = $this->getStatus();
-        if ($status == 301 || $status == 302 || $status == 303 || $status == 307 || $status == 308) {
+        if (
+            $status == 301
+            || $status == 302
+            || $status == 303
+            || $status == 307
+            || $status == 308
+        ) {
             foreach ($this->getLastResponseHeaders() as $header) {
                 if (strpos(trim(strtolower($header)), 'location') !== 0) {
                     continue;
