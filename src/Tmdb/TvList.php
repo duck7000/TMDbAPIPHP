@@ -78,7 +78,10 @@ class TvList extends MdbBase
     {
         $results = array();
         $resultData = $this->api->doListLookup("tv", $type, $pages);
-        if (empty($resultData) || empty((array) $resultData)) {
+        if (
+            empty($resultData)
+            || empty((array) $resultData)
+        ) {
             return $results;
         }
         foreach ($resultData as $data) {
@@ -91,10 +94,9 @@ class TvList extends MdbBase
                 'popularity' => $data->popularity ?? null,
                 'voteCount' => $data->vote_count ?? null,
                 'voteAverage' => $data->vote_average ?? null,
-                'posterImgPath' => isset($data->poster_path) ?
-                                         $this->config->baseImageUrl . '/' .
-                                         $this->config->posterImageSize .
-                                         $data->poster_path : null
+                'posterImgPath' => isset($data->poster_path)
+                    ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $data->poster_path
+                    : null
             );
         }
         return $results;
