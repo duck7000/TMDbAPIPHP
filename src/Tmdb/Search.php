@@ -42,11 +42,17 @@ class Search extends MdbBase
     {
         $results = array();
         $data = $this->api->doTextSearch(rawurlencode($searchString), $searchType, $includeAdult);
-        if (empty($data) || empty((array) $data)) {
+        if (
+            empty($data)
+            || empty((array) $data)
+        ) {
             return $results;
         }
         foreach ($data->results as $value) {
-            if ($searchType === 'movie' || (isset($value->media_type) && $value->media_type === 'movie')) {
+            if (
+                $searchType === 'movie'
+                || (isset($value->media_type) && $value->media_type === 'movie')
+            ) {
                 $results[] = array(
                     'id' => $value->id ?? null,
                     'name' => $value->title ?? null,
@@ -54,24 +60,28 @@ class Search extends MdbBase
                     'date' => $value->release_date ?? null,
                     'type' => $value->media_type ?? 'movie',
                     'adult' => $value->adult ?? false,
-                    'imgUrl' => isset($value->poster_path) ?
-                                      $this->config->baseImageUrl . '/' .
-                                      $this->config->posterImageSize .
-                                      $value->poster_path : null
+                    'imgUrl' => isset($value->poster_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $value->poster_path
+                        : null
                 );
-            } elseif ($searchType === 'person'|| (isset($value->media_type) && $value->media_type === 'person')) {
+            } elseif (
+                $searchType === 'person'
+                || (isset($value->media_type) && $value->media_type === 'person')
+            ) {
                 $results[] = array(
                     'id' => $value->id ?? null,
                     'name' => $value->name ?? null,
                     'originalName' => $value->original_name ?? null,
                     'type' => $value->media_type ?? 'person',
                     'adult' => $value->adult ?? false,
-                    'imgUrl' => isset($value->profile_path) ?
-                                      $this->config->baseImageUrl . '/' .
-                                      $this->config->profileImageSize .
-                                      $value->profile_path : null
+                    'imgUrl' => isset($value->profile_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->profileImageSize . $value->profile_path
+                        : null
                 );
-            } elseif ($searchType === 'tv'|| (isset($value->media_type) && $value->media_type === 'tv')) {
+            } elseif (
+                $searchType === 'tv'
+                || (isset($value->media_type) && $value->media_type === 'tv')
+            ) {
                 $results[] = array(
                     'id' => $value->id ?? null,
                     'name' => $value->name ?? null,
@@ -79,36 +89,42 @@ class Search extends MdbBase
                     'type' => $value->media_type ?? 'tv',
                     'adult' => $value->adult ?? false,
                     'date' => $value->first_air_date ?? null,
-                    'imgUrl' => isset($value->poster_path) ?
-                                      $this->config->baseImageUrl . '/' .
-                                      $this->config->posterImageSize .
-                                      $value->poster_path : null
+                    'imgUrl' => isset($value->poster_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $value->poster_path
+                        : null
                 );
-            } elseif ($searchType === 'keyword'|| (isset($value->media_type) && $value->media_type === 'keyword')) {
+            } elseif (
+                $searchType === 'keyword'
+                || (isset($value->media_type) && $value->media_type === 'keyword')
+            ) {
                 $results[] = array(
                     'id' => $value->id ?? null,
                     'name' => $value->name ?? null
                 );
-            } elseif ($searchType === 'company'|| (isset($value->media_type) && $value->media_type === 'company')) {
+            } elseif (
+                $searchType === 'company'
+                || (isset($value->media_type) && $value->media_type === 'company')
+            ) {
                 $results[] = array(
                     'id' => $value->id ?? null,
                     'name' => $value->name ?? null,
                     'originCountry' => $value->origin_country ?? null,
-                    'imgUrl' => isset($value->logo_path) ?
-                                      $this->config->baseImageUrl . '/' .
-                                      $this->config->logoImageSize .
-                                      $value->logo_path : null
+                    'imgUrl' => isset($value->logo_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->logoImageSize . $value->logo_path
+                        : null
                 );
-            } elseif ($searchType === 'collection'|| (isset($value->media_type) && $value->media_type === 'collection')) {
+            } elseif (
+                $searchType === 'collection'
+                || (isset($value->media_type) && $value->media_type === 'collection')
+            ) {
                 $results[] = array(
                     'id' => $value->id ?? null,
                     'name' => $value->name ?? null,
                     'originalName' => $value->original_name ?? null,
                     'adult' => $value->adult ?? false,
-                    'imgUrl' => isset($value->poster_path) ?
-                                      $this->config->baseImageUrl . '/' .
-                                      $this->config->posterImageSize .
-                                      $value->poster_path : null
+                    'imgUrl' => isset($value->poster_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $value->poster_path
+                        : null
                 );
             }
         }
