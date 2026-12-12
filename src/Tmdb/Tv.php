@@ -44,16 +44,19 @@ class Tv extends MdbBase
     {
         // Data request
         $data = $this->api->doLookup($this->tmdbID, "tv");
-        if (empty($data) || empty((array) $data)) {
+        if (
+            empty($data)
+            || empty((array) $data)
+        ) {
             return $this->results;
         }
         // genres
         $genres = array();
-        if (isset($data->genres) &&
-            is_array($data->genres) &&
-            count($data->genres) > 0
-           )
-        {
+        if (
+            isset($data->genres)
+            && is_array($data->genres)
+            && count($data->genres) > 0
+        ) {
             foreach ($data->genres as $genreObject) {
                 $genres[] = array(
                     'id' => $genreObject->id ?? null,
@@ -63,11 +66,11 @@ class Tv extends MdbBase
         }
         // origin country
         $originCountry = array();
-        if (isset($data->origin_country) &&
-            is_array($data->origin_country) &&
-            count($data->origin_country) > 0
-           )
-        {
+        if (
+            isset($data->origin_country)
+            && is_array($data->origin_country)
+            && count($data->origin_country) > 0
+        ) {
             foreach ($data->origin_country as $country) {
                 if (!empty($country)) {
                     $originCountry[] = $this->countryCodeToName($country);
@@ -76,45 +79,43 @@ class Tv extends MdbBase
         }
         // created by
         $createdBy = array();
-        if (isset($data->created_by) &&
-            is_array($data->created_by) &&
-            count($data->created_by) > 0
-           )
-        {
+        if (
+            isset($data->created_by)
+            && is_array($data->created_by)
+            && count($data->created_by) > 0
+        ) {
             foreach ($data->created_by as $person) {
                 $createdBy[] = array(
-                    'id' => isset($person->id) ?
-                                  $person->id : null,
+                    'id' => $person->id ?? null,
                     'name' => $person->name ?? null
                 );
             }
         }
         // production companies
         $productionCompanies = array();
-        if (isset($data->production_companies) &&
-            is_array($data->production_companies) &&
-            count($data->production_companies) > 0
-           )
-        {
+        if (
+            isset($data->production_companies)
+            && is_array($data->production_companies)
+            && count($data->production_companies) > 0
+        ) {
             foreach ($data->production_companies as $companyObject) {
                 $productionCompanies[] = array(
                     'id' => $companyObject->id ?? null,
                     'name' => $companyObject->name ?? null,
                     'originCountry' => $companyObject->origin_country ?? null,
-                    'LogoImgPath' => isset($companyObject->logo_path) ?
-                                           $this->config->baseImageUrl . '/' .
-                                           $this->config->logoImageSize .
-                                           $companyObject->logo_path : null
+                    'LogoImgPath' => isset($companyObject->logo_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->logoImageSize . $companyObject->logo_path
+                        : null
                 );
             }
         }
         // production countries
         $productionCountries = array();
-        if (isset($data->production_countries) &&
-            is_array($data->production_countries) &&
-            count($data->production_countries) > 0
-           )
-        {
+        if (
+            isset($data->production_countries)
+            && is_array($data->production_countries)
+            && count($data->production_countries) > 0
+        ) {
             foreach ($data->production_countries as $productionCountryObject) {
                 $productionCountries[] = array(
                     'iso3166' => $productionCountryObject->iso_3166_1 ?? null,
@@ -124,11 +125,11 @@ class Tv extends MdbBase
         }
         // spoken languages
         $spokenLanguages = array();
-        if (isset($data->spoken_languages) &&
-            is_array($data->spoken_languages) &&
-            count($data->spoken_languages) > 0
-           )
-        {
+        if (
+            isset($data->spoken_languages)
+            && is_array($data->spoken_languages)
+            && count($data->spoken_languages) > 0
+        ) {
             foreach ($data->spoken_languages as $spokenLanguagesObject) {
                 $spokenLanguages[] = array(
                     'iso639' => $spokenLanguagesObject->iso_639_1 ?? null,
@@ -139,11 +140,11 @@ class Tv extends MdbBase
         }
         // alternative titles (also known as)
         $alternativeTitles = array();
-        if (isset($data->alternative_titles->results) &&
-            is_array($data->alternative_titles->results) &&
-            count($data->alternative_titles->results) > 0
-           )
-        {
+        if (
+            isset($data->alternative_titles->results)
+            && is_array($data->alternative_titles->results)
+            && count($data->alternative_titles->results) > 0
+        ) {
             foreach ($data->alternative_titles->results as $alternativeTitlesObject) {
                 $alternativeTitles[] = array(
                     'iso3166' => $alternativeTitlesObject->iso_3166_1 ?? null,
@@ -160,10 +161,9 @@ class Tv extends MdbBase
             foreach ($imagesArray as $indexKey => $imageData) {
                 foreach ($imageData as $imageItem) {
                     $images[$indexKey][] = array(
-                        'imgPath' => isset($imageItem->file_path) ?
-                                           $this->config->baseImageUrl . '/' .
-                                           $this->config->backdropImageSize .
-                                           $imageItem->file_path : null,
+                        'imgPath' => isset($imageItem->file_path)
+                            ? $this->config->baseImageUrl . '/' . $this->config->backdropImageSize . $imageItem->file_path
+                            : null,
                         'height' => $imageItem->height ?? null,
                         'width' => $imageItem->width ?? null,
                         'aspectRatio' => $imageItem->aspect_ratio ?? null
@@ -173,11 +173,11 @@ class Tv extends MdbBase
         }
         // keywords
         $keywords = array();
-        if (isset($data->keywords->results) &&
-            is_array($data->keywords->results) &&
-            count($data->keywords->results) > 0
-           )
-        {
+        if (
+            isset($data->keywords->results)
+            && is_array($data->keywords->results)
+            && count($data->keywords->results) > 0
+        ) {
             foreach ($data->keywords->results as $keyword) {
                 $keywords[] = array(
                     'id' => $keyword->id ?? null,
@@ -187,14 +187,15 @@ class Tv extends MdbBase
         }
         // videos
         $videosResults = array();
-        if (isset($data->videos->results) &&
-            is_array($data->videos->results) &&
-            count($data->videos->results) > 0
-           )
-        {
+        if (
+            isset($data->videos->results)
+            && is_array($data->videos->results)
+            && count($data->videos->results) > 0
+        ) {
             foreach ($data->videos->results as $video) {
-                $type = isset($video->type) ?
-                              str_replace(' ', '', $video->type) : 'Uncategorized';
+                $type = isset($video->type)
+                    ? str_replace(' ', '', $video->type)
+                    : 'Uncategorized';
                 $videosResults[$type][] = array(
                     'tmdbVideoId' => $video->id ?? null,
                     'name' => $video->name ?? null,
@@ -207,11 +208,11 @@ class Tv extends MdbBase
         }
         // recommendations
         $recommendations = array();
-        if (isset($data->recommendations->results) &&
-            is_array($data->recommendations->results) &&
-            count($data->recommendations->results) > 0
-           )
-        {
+        if (
+            isset($data->recommendations->results)
+            && is_array($data->recommendations->results)
+            && count($data->recommendations->results) > 0
+        ) {
             foreach ($data->recommendations->results as $recommendation) {
                 $recommendations[] = array(
                     'id' => $recommendation->id ?? null,
@@ -221,27 +222,26 @@ class Tv extends MdbBase
                     'overview' => $recommendation->overview ?? null,
                     'mediaType' => $recommendation->media_type ?? null,
                     'voteAverage' => $recommendation->vote_average ?? null,
-                    'imgPath' => isset($recommendation->poster_path) ?
-                                       $this->config->baseImageUrl . '/' .
-                                       $this->config->posterImageSize .
-                                       $recommendation->poster_path : null
+                    'imgPath' => isset($recommendation->poster_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $recommendation->poster_path
+                        : null
                 );
             }
         }
         // cast
         $castResults = array();
-        if (isset($data->aggregate_credits->cast) &&
-            is_array($data->aggregate_credits->cast) &&
-            count($data->aggregate_credits->cast) > 0
-           )
-        {
+        if (
+            isset($data->aggregate_credits->cast)
+            && is_array($data->aggregate_credits->cast)
+            && count($data->aggregate_credits->cast) > 0
+        ) {
             foreach ($data->aggregate_credits->cast as $cast) {
                 $roles = array();
-                if (isset($cast->roles) &&
-                    is_array($cast->roles) &&
-                    count($cast->roles) > 0
-                   )
-                {
+                if (
+                    isset($cast->roles)
+                    && is_array($cast->roles)
+                    && count($cast->roles) > 0
+                ) {
                     foreach ($cast->roles as $role) {
                         $roles[] = array(
                             'character' => $role->character ?? null,
@@ -254,30 +254,30 @@ class Tv extends MdbBase
                     'id' => $cast->id ?? null,
                     'name' => $cast->name ?? null,
                     'originalName' => $cast->original_name ?? null,
-                    'imgPath' => isset($cast->profile_path) ?
-                                       $this->config->baseImageUrl . '/' .
-                                       $this->config->profileImageSize .
-                                       $cast->profile_path : null,
+                    'imgPath' => isset($cast->profile_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->profileImageSize . $cast->profile_path
+                        : null,
                     'roles' => $roles
                 );
             }
         }
         // crew
         $crewResults = array();
-        if (isset($data->aggregate_credits->crew) &&
-            is_array($data->aggregate_credits->crew) &&
-            count($data->aggregate_credits->crew) > 0
-           )
-        {
+        if (
+            isset($data->aggregate_credits->crew)
+            && is_array($data->aggregate_credits->crew)
+            && count($data->aggregate_credits->crew) > 0
+        ) {
             foreach ($data->aggregate_credits->crew as $crew) {
-                $type = isset($crew->department) ?
-                              lcfirst(str_replace(' ', '', $crew->department)) : 'Uncategorized';
+                $type = isset($crew->department)
+                    ? lcfirst(str_replace(' ', '', $crew->department))
+                    : 'Uncategorized';
                 $jobs = array();
-                if (isset($crew->jobs) &&
-                    is_array($crew->jobs) &&
-                    count($crew->jobs) > 0
-                   )
-                {
+                if (
+                    isset($crew->jobs)
+                    && is_array($crew->jobs)
+                    && count($crew->jobs) > 0
+                ) {
                     foreach ($crew->jobs as $job) {
                         $jobs[] = array(
                             'job' => $job->job ?? null,
@@ -290,39 +290,37 @@ class Tv extends MdbBase
                     'id' => $crew->id ?? null,
                     'name' => $crew->name ?? null,
                     'originalName' => $crew->original_name ?? null,
-                    'imgPath' => isset($crew->profile_path) ?
-                                       $this->config->baseImageUrl . '/' .
-                                       $this->config->profileImageSize .
-                                       $crew->profile_path : null,
+                    'imgPath' => isset($crew->profile_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->profileImageSize . $crew->profile_path
+                        : null,
                     'jobs' => $jobs
                 );
             }
         }
         // networks
         $networksResults = array();
-        if (isset($data->networks) &&
-            is_array($data->networks) &&
-            count($data->networks) > 0
-           )
-        {
+        if (
+            isset($data->networks)
+            && is_array($data->networks)
+            && count($data->networks) > 0
+        ) {
             foreach ($data->networks as $network) {
                 $networksResults[] = array(
                     'id' => $network->id ?? null,
                     'name' => $network->name ?? null,
-                    'imgLogoPath' => isset($network->logo_path) ?
-                                           $this->config->baseImageUrl . '/' .
-                                           $this->config->logoImageSize .
-                                           $network->logo_path : null
+                    'imgLogoPath' => isset($network->logo_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->logoImageSize . $network->logo_path
+                        : null
                 );
             }
         }
         // Seasons, info about each season
         $seasonsResults = array();
-        if (isset($data->seasons) &&
-            is_array($data->seasons) &&
-            count($data->seasons) > 0
-           )
-        {
+        if (
+            isset($data->seasons)
+            && is_array($data->seasons)
+            && count($data->seasons) > 0
+        ) {
             foreach ($data->seasons as $key => $seasonsObject) {
                 $seasonsResults[$key + 1] = array(
                     'id' => $seasonsObject->id ?? null,
@@ -332,10 +330,9 @@ class Tv extends MdbBase
                     'seasonNumber' => $seasonsObject->season_number ?? null,
                     'episodeCount' => $seasonsObject->episode_count ?? null,
                     'voteAverage' => $seasonsObject->vote_average ?? null,
-                    'posterImgPath' => isset($seasonsObject->poster_path) ?
-                                             $this->config->baseImageUrl . '/' .
-                                             $this->config->posterImageSize .
-                                             $seasonsObject->poster_path : null
+                    'posterImgPath' => isset($seasonsObject->poster_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $seasonsObject->poster_path
+                        : null
                 );
             }
         }
@@ -344,14 +341,17 @@ class Tv extends MdbBase
         $totalSeasons = $data->number_of_seasons ?? 0;
         if ($totalSeasons > 0) {
             $seasonsData = $this->api->setCacheSeasons($this->tmdbID, $totalSeasons);
-            if (!empty($seasonsData) || !empty((array) $seasonsData)) {
+            if (
+                !empty($seasonsData)
+                || !empty((array) $seasonsData)
+            ) {
                 $seasonCounter = 1;
                 while ($seasonCounter <= $totalSeasons) {
-                    if (isset($seasonsData->{"season/$seasonCounter"}->episodes) &&
-                        is_array($seasonsData->{"season/$seasonCounter"}->episodes) &&
-                        count($seasonsData->{"season/$seasonCounter"}->episodes) > 0
-                       )
-                    {
+                    if (
+                        isset($seasonsData->{"season/$seasonCounter"}->episodes)
+                        && is_array($seasonsData->{"season/$seasonCounter"}->episodes)
+                        && count($seasonsData->{"season/$seasonCounter"}->episodes) > 0
+                    ) {
                         foreach ($seasonsData->{"season/$seasonCounter"}->episodes as $episode) {
                             $seasonsEpisodes[$seasonCounter][$episode->episode_number] = array(
                                 'id' => $episode->id ?? null,
@@ -361,10 +361,9 @@ class Tv extends MdbBase
                                 'runtime' => $episode->runtime ?? null,
                                 'seasonNumber' => $episode->season_number ?? null,
                                 'episodeNumber' => $episode->episode_number ?? null,
-                                'imgStillPath' => isset($episode->still_path) ?
-                                                        $this->config->baseImageUrl . '/' .
-                                                        $this->config->stillImageSize .
-                                                        $episode->still_path : null
+                                'imgStillPath' => isset($episode->still_path)
+                                    ? $this->config->baseImageUrl . '/' . $this->config->stillImageSize . $episode->still_path
+                                    : null
                             );
                         }
                     }
@@ -384,10 +383,9 @@ class Tv extends MdbBase
                         $watchProviders[$watchindexKey][$itemsKey][] = array(
                             'providerId' => $providerData->provider_id ?? null,
                             'providerName' => $providerData->provider_name ?? null,
-                            'imgLogoPath' => isset($providerData->logo_path) ?
-                                                   $this->config->baseImageUrl . '/' .
-                                                   $this->config->logoImageSize .
-                                                   $providerData->logo_path : null
+                            'imgLogoPath' => isset($providerData->logo_path)
+                                ? $this->config->baseImageUrl . '/' . $this->config->logoImageSize . $providerData->logo_path
+                                : null
                         );
                     }
                 }
@@ -395,11 +393,11 @@ class Tv extends MdbBase
         }
         // reviews
         $reviews = array();
-        if (isset($data->reviews->results) &&
-            is_array($data->reviews->results) &&
-            count($data->reviews->results) > 0
-           )
-        {
+        if (
+            isset($data->reviews->results)
+            && is_array($data->reviews->results)
+            && count($data->reviews->results) > 0
+        ) {
             foreach ($data->reviews->results as $reviewObject) {
                 $reviews[] = array(
                     'id' => $reviewObject->id ?? null,
@@ -410,18 +408,18 @@ class Tv extends MdbBase
         }
         // content ratings
         $contentRatings = array();
-        if (isset($data->content_ratings->results) &&
-            is_array($data->content_ratings->results) &&
-            count($data->content_ratings->results) > 0
-           )
-        {
+        if (
+            isset($data->content_ratings->results)
+            && is_array($data->content_ratings->results)
+            && count($data->content_ratings->results) > 0
+        ) {
             foreach ($data->content_ratings->results as $contentRatingsObject) {
                 $descriptionResults = array();
-                if (isset($contentRatingsObject->descriptors) &&
-                    is_array($contentRatingsObject->descriptors) &&
-                    count($contentRatingsObject->descriptors) > 0
-                   )
-                {
+                if (
+                    isset($contentRatingsObject->descriptors)
+                    && is_array($contentRatingsObject->descriptors)
+                    && count($contentRatingsObject->descriptors) > 0
+                ) {
                     foreach ($contentRatingsObject->descriptors as $description) {
                         if (!empty($description)) {
                             $descriptionResults[] = $description;
@@ -430,18 +428,18 @@ class Tv extends MdbBase
                 }
                 $contentRatings[] = array(
                     'iso3166' => $contentRatingsObject->iso_3166_1 ?? null,
-                    'countryName' => isset($contentRatingsObject->iso_3166_1) ?
-                                           $this->countryCodeToName($contentRatingsObject->iso_3166_1) : null,
+                    'countryName' => isset($contentRatingsObject->iso_3166_1)
+                        ? $this->countryCodeToName($contentRatingsObject->iso_3166_1)
+                        : null,
                     'rating' => $contentRatingsObject->rating ?? null,
                     'descriptors' => $descriptionResults
                 );
             }
         }
 
-        $posterImgPath = isset($data->poster_path) ?
-                               $this->config->baseImageUrl . '/' .
-                               $this->config->posterImageSize .
-                               $data->poster_path : null;
+        $posterImgPath = isset($data->poster_path)
+            ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $data->poster_path
+            : null;
         // results array
         $this->results = array(
             'id' => $data->id ?? null,
