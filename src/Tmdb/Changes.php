@@ -76,7 +76,10 @@ class Changes extends MdbBase
     {
         $results = array();
         $resultData = $this->api->doChangesLookup($mediaType, $days);
-        if (empty($resultData) || empty((array) $resultData)) {
+        if (
+            empty($resultData)
+            || empty((array) $resultData)
+        ) {
             return $this->movieResults;
         }
         foreach ($resultData as $data) {
