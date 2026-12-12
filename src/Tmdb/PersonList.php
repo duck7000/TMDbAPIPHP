@@ -42,17 +42,20 @@ class PersonList extends MdbBase
     {
         // Data request
         $resultData = $this->api->doListLookup("person", "popular", 25);
-        if (empty($resultData) || empty((array) $resultData)) {
+        if (
+            empty($resultData)
+            || empty((array) $resultData)
+        ) {
             return $this->popularResults;
         }
         foreach ($resultData as $data) {
             // known for
             $knownFor = array();
-            if (isset($data->known_for) &&
-                is_array($data->known_for) &&
-                count($data->known_for) > 0
-               )
-            {
+            if (
+                isset($data->known_for)
+                && is_array($data->known_for)
+                && count($data->known_for) > 0
+            ) {
                 foreach ($data->known_for as $knownForObject) {
                     $knownFor[] = array(
                         'id' => $knownForObject->id ?? null,
@@ -67,10 +70,9 @@ class PersonList extends MdbBase
                 'originalName' => $data->original_name ?? null,
                 'popularity' => $data->popularity ?? null,
                 'knownFor' => $knownFor,
-                'profileImgPath' => isset($data->profile_path) ?
-                                          $this->config->baseImageUrl . '/' .
-                                          $this->config->profileImageSize .
-                                          $data->profile_path : null
+                'profileImgPath' => isset($data->profile_path)
+                    ? $this->config->baseImageUrl . '/' . $this->config->profileImageSize . $data->profile_path
+                    : null
             );
         }
         return $this->popularResults;
