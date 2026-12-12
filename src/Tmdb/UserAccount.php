@@ -45,7 +45,10 @@ class UserAccount extends MdbBase
     {
         // Data request
         $resultData = $this->api->doUserAccountListLookup($this->tmdbID, "details");
-        if (empty($resultData) || empty((array) $resultData)) {
+        if (
+            empty($resultData)
+            || empty((array) $resultData)
+        ) {
             return $this->details;
         }
         $this->details = array(
@@ -64,7 +67,10 @@ class UserAccount extends MdbBase
     {
         // Data request
         $resultListData = $this->api->doUserAccountListLookup($this->tmdbID, "lists");
-        if (empty($resultListData) || empty((array) $resultListData)) {
+        if (
+            empty($resultListData)
+            || empty((array) $resultListData)
+        ) {
             return $this->lists;
         }
         foreach ($resultListData as $resultData) {
@@ -75,10 +81,9 @@ class UserAccount extends MdbBase
                 'favoriteCount' => $resultData->favorite_count ?? null,
                 'itemCount' => $resultData->item_count ?? null,
                 'listType' => $resultData->list_type ?? null,
-                'posterImgPath' => isset($resultData->poster_path) ?
-                                         $this->config->baseImageUrl . '/' .
-                                         $this->config->posterImageSize .
-                                         $resultData->poster_path : null
+                'posterImgPath' => isset($resultData->poster_path)
+                    ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $resultData->poster_path
+                    : null
             );
         }
         return $this->lists;
@@ -149,7 +154,10 @@ class UserAccount extends MdbBase
     {
         $results = array();
         $listData = $this->api->doUserAccountListLookup($id, $listType, $mediaType);
-        if (empty($listData) || empty((array) $listData)) {
+        if (
+            empty($listData)
+            || empty((array) $listData)
+        ) {
             return $results;
         }
         foreach ($listData as $data) {
@@ -162,10 +170,9 @@ class UserAccount extends MdbBase
                     'popularity' => $data->popularity ?? null,
                     'voteCount' => $data->vote_count ?? null,
                     'voteAverage' => $data->vote_average ?? null,
-                    'posterImgPath' => isset($data->poster_path) ?
-                                             $this->config->baseImageUrl . '/' .
-                                             $this->config->posterImageSize .
-                                             $data->poster_path : null
+                    'posterImgPath' => isset($data->poster_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $data->poster_path
+                        : null
                 );
             } else {
                 $results[] = array(
@@ -176,10 +183,9 @@ class UserAccount extends MdbBase
                     'popularity' => $data->popularity ?? null,
                     'voteCount' => $data->vote_count ?? null,
                     'voteAverage' => $data->vote_average ?? null,
-                    'posterImgPath' => isset($data->poster_path) ?
-                                             $this->config->baseImageUrl . '/' .
-                                             $this->config->posterImageSize .
-                                             $data->poster_path : null
+                    'posterImgPath' => isset($data->poster_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $data->poster_path
+                        : null
                 );
             }
         }
