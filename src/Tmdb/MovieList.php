@@ -69,7 +69,10 @@ class MovieList extends MdbBase
         $upcomingResults = $this->fetchList("upcoming", 50);
         foreach ($upcomingResults as $item) {
             $releaseDate = $item["releaseDate"] ?? null;
-            if(empty($releaseDate) || strtotime($releaseDate) < strtotime(date("Y-m-d"))) {
+            if(
+                empty($releaseDate)
+                || strtotime($releaseDate) < strtotime(date("Y-m-d"))
+            ) {
                 continue;
             }
             $temp[] = $item;
@@ -87,7 +90,10 @@ class MovieList extends MdbBase
     {
         $results = array();
         $resultData = $this->api->doListLookup("movie", $type, $pages);
-        if (empty($resultData) || empty((array) $resultData)) {
+        if (
+            empty($resultData)
+            || empty((array) $resultData)
+        ) {
             return $results;
         }
         foreach ($resultData as $data) {
@@ -100,10 +106,9 @@ class MovieList extends MdbBase
                 'popularity' => $data->popularity ?? null,
                 'voteCount' => $data->vote_count ?? null,
                 'voteAverage' => $data->vote_average ?? null,
-                'posterImgPath' => isset($data->poster_path) ?
-                                         $this->config->baseImageUrl . '/' .
-                                         $this->config->posterImageSize .
-                                         $data->poster_path : null
+                'posterImgPath' => isset($data->poster_path)
+                    ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $data->poster_path
+                    : null
             );
         }
         return $results;
@@ -124,7 +129,7 @@ class MovieList extends MdbBase
                 $bd = $b['releaseDate'];
 
                 if ($ad == $bd) {
-                return 0;
+                    return 0;
                 }
                 return $ad > $bd ? -1 : 1;
             });
@@ -135,7 +140,7 @@ class MovieList extends MdbBase
                 $bd = $b['releaseDate'];
 
                 if ($ad == $bd) {
-                return 0;
+                    return 0;
                 }
                 return $ad < $bd ? -1 : 1;
             });
