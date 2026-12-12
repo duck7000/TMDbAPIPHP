@@ -45,16 +45,19 @@ class Movie extends MdbBase
     {
         // Data request
         $data = $this->api->doLookup($this->tmdbID, "movie");
-        if (empty($data) || empty((array) $data)) {
+        if (
+            empty($data)
+            || empty((array) $data)
+        ) {
             return $this->results;
         }
         // genres
         $genres = array();
-        if (isset($data->genres) &&
-            is_array($data->genres) &&
-            count($data->genres) > 0
-           )
-        {
+        if (
+            isset($data->genres)
+            && is_array($data->genres)
+            && count($data->genres) > 0
+        ) {
             foreach ($data->genres as $genreObject) {
                 $genres[] = array(
                     'id' => $genreObject->id ?? null,
@@ -64,11 +67,11 @@ class Movie extends MdbBase
         }
         // origin country
         $originCountry = array();
-        if (isset($data->origin_country) &&
-            is_array($data->origin_country) &&
-            count($data->origin_country) > 0
-           )
-        {
+        if (
+            isset($data->origin_country)
+            && is_array($data->origin_country)
+            && count($data->origin_country) > 0
+        ) {
             foreach ($data->origin_country as $country) {
                 if (!empty($country)) {
                     $originCountry[] = $this->countryCodeToName($country);
@@ -77,30 +80,29 @@ class Movie extends MdbBase
         }
         // production companies
         $productionCompanies = array();
-        if (isset($data->production_companies) &&
-            is_array($data->production_companies) &&
-            count($data->production_companies) > 0
-           )
-        {
+        if (
+            isset($data->production_companies)
+            && is_array($data->production_companies)
+            && count($data->production_companies) > 0
+        ) {
             foreach ($data->production_companies as $companyObject) {
                 $productionCompanies[] = array(
                     'id' => $companyObject->id ?? null,
                     'name' => $companyObject->name ?? null,
                     'originCountry' => $companyObject->origin_country ?? null,
-                    'LogoImgPath' => isset($companyObject->logo_path) ?
-                                           $this->config->baseImageUrl . '/' .
-                                           $this->config->logoImageSize .
-                                           $companyObject->logo_path : null
+                    'LogoImgPath' => isset($companyObject->logo_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->logoImageSize . $companyObject->logo_path
+                        : null
                 );
             }
         }
         // production countries
         $productionCountries = array();
-        if (isset($data->production_countries) &&
-            is_array($data->production_countries) &&
-            count($data->production_countries) > 0
-           )
-        {
+        if (
+            isset($data->production_countries)
+            && is_array($data->production_countries)
+            && count($data->production_countries) > 0
+        ) {
             foreach ($data->production_countries as $productionCountryObject) {
                 $productionCountries[] = array(
                     'iso3166' => $productionCountryObject->iso_3166_1 ?? null,
@@ -110,11 +112,11 @@ class Movie extends MdbBase
         }
         // spoken languages
         $spokenLanguages = array();
-        if (isset($data->spoken_languages) &&
-            is_array($data->spoken_languages) &&
-            count($data->spoken_languages) > 0
-           )
-        {
+        if (
+            isset($data->spoken_languages)
+            && is_array($data->spoken_languages)
+            && count($data->spoken_languages) > 0
+        ) {
             foreach ($data->spoken_languages as $spokenLanguagesObject) {
                 $spokenLanguages[] = array(
                     'iso639' => $spokenLanguagesObject->iso_639_1 ?? null,
@@ -125,16 +127,17 @@ class Movie extends MdbBase
         }
         // alternative titles (also known as)
         $alternativeTitles = array();
-        if (isset($data->alternative_titles->titles) &&
-            is_array($data->alternative_titles->titles) &&
-            count($data->alternative_titles->titles) > 0
-           )
-        {
+        if (
+            isset($data->alternative_titles->titles)
+            && is_array($data->alternative_titles->titles)
+            && count($data->alternative_titles->titles) > 0
+        ) {
             foreach ($data->alternative_titles->titles as $alternativeTitlesObject) {
                 $alternativeTitles[] = array(
                     'iso3166' => $alternativeTitlesObject->iso_3166_1 ?? null,
-                    'countryName' => isset($alternativeTitlesObject->iso_3166_1) ?
-                                           $this->countryCodeToName($alternativeTitlesObject->iso_3166_1) : null,
+                    'countryName' => isset($alternativeTitlesObject->iso_3166_1)
+                        ? $this->countryCodeToName($alternativeTitlesObject->iso_3166_1)
+                        : null,
                     'title' => $alternativeTitlesObject->title ?? null,
                     'type' => $alternativeTitlesObject->type ?? null
                 );
@@ -147,10 +150,9 @@ class Movie extends MdbBase
             foreach ($imagesArray as $indexKey => $imageData) {
                 foreach ($imageData as $imageItem) {
                     $images[$indexKey][] = array(
-                        'imgPath' => isset($imageItem->file_path) ?
-                                           $this->config->baseImageUrl . '/' .
-                                           $this->config->backdropImageSize .
-                                           $imageItem->file_path : null,
+                        'imgPath' => isset($imageItem->file_path)
+                            ? $this->config->baseImageUrl . '/' . $this->config->backdropImageSize . $imageItem->file_path
+                            : null,
                         'height' => $imageItem->height ?? null,
                         'width' => $imageItem->width ?? null,
                         'aspectRatio' => $imageItem->aspect_ratio ?? null
@@ -160,11 +162,11 @@ class Movie extends MdbBase
         }
         // keywords
         $keywords = array();
-        if (isset($data->keywords->keywords) &&
-            is_array($data->keywords->keywords) &&
-            count($data->keywords->keywords) > 0
-           )
-        {
+        if (
+            isset($data->keywords->keywords)
+            && is_array($data->keywords->keywords)
+            && count($data->keywords->keywords) > 0
+        ) {
             foreach ($data->keywords->keywords as $keyword) {
                 $keywords[] = array(
                     'id' => $keyword->id ?? null,
@@ -174,14 +176,13 @@ class Movie extends MdbBase
         }
         // videos
         $videosResults = array();
-        if (isset($data->videos->results) &&
-            is_array($data->videos->results) &&
-            count($data->videos->results) > 0
-           )
-        {
+        if (
+            isset($data->videos->results)
+            && is_array($data->videos->results)
+            && count($data->videos->results) > 0
+        ) {
             foreach ($data->videos->results as $video) {
-                $type = isset($video->type) ?
-                              str_replace(' ', '', $video->type) : 'Uncategorized';
+                $type = isset($video->type) ? str_replace(' ', '', $video->type) : 'Uncategorized';
                 $videosResults[$type][] = array(
                     'tmdbVideoId' => $video->id ?? null,
                     'name' => $video->name ?? null,
@@ -194,11 +195,11 @@ class Movie extends MdbBase
         }
         // recommendations
         $recommendations = array();
-        if (isset($data->recommendations->results) &&
-            is_array($data->recommendations->results) &&
-            count($data->recommendations->results) > 0
-           )
-        {
+        if (
+            isset($data->recommendations->results)
+            && is_array($data->recommendations->results)
+            && count($data->recommendations->results) > 0
+        ) {
             foreach ($data->recommendations->results as $recommendation) {
                 $recommendations[] = array(
                     'id' => $recommendation->id ?? null,
@@ -206,29 +207,27 @@ class Movie extends MdbBase
                     'originalTitle' => $recommendation->original_title ?? null,
                     'releaseDate' => $recommendation->release_date ?? null,
                     'voteAverage' => $recommendation->vote_average ?? 0.0,
-                    'imgPath' => isset($recommendation->poster_path) ?
-                                       $this->config->baseImageUrl . '/' .
-                                       $this->config->posterImageSize .
-                                       $recommendation->poster_path : null
+                    'imgPath' => isset($recommendation->poster_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $recommendation->poster_path
+                        : null
                 );
             }
         }
         // cast
         $castResults = array();
-        if (isset($data->credits->cast) &&
-            is_array($data->credits->cast) &&
-            count($data->credits->cast) > 0
-           )
-        {
+        if (
+            isset($data->credits->cast)
+            && is_array($data->credits->cast)
+            && count($data->credits->cast) > 0
+        ) {
             foreach ($data->credits->cast as $cast) {
                 $castResults[] = array(
                     'id' => $cast->id ?? null,
                     'name' => $cast->name ?? null,
                     'originalName' => $cast->original_name ?? null,
-                    'imgPath' => isset($cast->profile_path) ?
-                                       $this->config->baseImageUrl . '/' .
-                                       $this->config->profileImageSize .
-                                       $cast->profile_path : null,
+                    'imgPath' => isset($cast->profile_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->profileImageSize . $cast->profile_path
+                        : null,
                     'character' => $cast->character ?? null,
                     'castId' => $cast->cast_id ?? null,
                     'creditId' => $cast->credit_id ?? null,
@@ -238,22 +237,22 @@ class Movie extends MdbBase
         }
         // crew
         $crewResults = array();
-        if (isset($data->credits->crew) &&
-            is_array($data->credits->crew) &&
-            count($data->credits->crew) > 0
-           )
-        {
+        if (
+            isset($data->credits->crew)
+            && is_array($data->credits->crew)
+            && count($data->credits->crew) > 0
+        ) {
             foreach ($data->credits->crew as $crew) {
-                $type = isset($crew->department) ?
-                              lcfirst(str_replace(' ', '', $crew->department)) : 'Uncategorized';
+                $type = isset($crew->department)
+                    ? lcfirst(str_replace(' ', '', $crew->department))
+                    : 'Uncategorized';
                 $crewResults[$type][] = array(
                     'id' => $crew->id ?? null,
                     'name' => $crew->name ?? null,
                     'originalName' => $crew->original_name ?? null,
-                    'imgPath' => isset($crew->profile_path) ?
-                                       $this->config->baseImageUrl . '/' .
-                                       $this->config->profileImageSize .
-                                       $crew->profile_path : null,
+                    'imgPath' => isset($crew->profile_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->profileImageSize . $crew->profile_path
+                        : null,
                     'creditId' => $crew->credit_id ?? null,
                     'job' => $crew->job ?? null
                 );
@@ -271,10 +270,9 @@ class Movie extends MdbBase
                         $watchProviders[$watchindexKey][$itemsKey][] = array(
                             'providerId' => $providerData->provider_id ?? null,
                             'providerName' => $providerData->provider_name ?? null,
-                            'imgLogoPath' => isset($providerData->logo_path) ?
-                                                   $this->config->baseImageUrl . '/' .
-                                                   $this->config->logoImageSize .
-                                                   $providerData->logo_path : null
+                            'imgLogoPath' => isset($providerData->logo_path)
+                                ? $this->config->baseImageUrl . '/' . $this->config->logoImageSize . $providerData->logo_path
+                                : null
                         );
                     }
                 }
@@ -282,11 +280,11 @@ class Movie extends MdbBase
         }
         // reviews
         $reviews = array();
-        if (isset($data->reviews->results) &&
-            is_array($data->reviews->results) &&
-            count($data->reviews->results) > 0
-           )
-        {
+        if (
+            isset($data->reviews->results)
+            && is_array($data->reviews->results)
+            && count($data->reviews->results) > 0
+        ) {
             foreach ($data->reviews->results as $reviewObject) {
                 $reviews[] = array(
                     'id' => $reviewObject->id ?? null,
@@ -297,28 +295,28 @@ class Movie extends MdbBase
         }
         // release dates (includes certifications)
         $releaseDates = array();
-        if (isset($data->release_dates->results) &&
-            is_array($data->release_dates->results) &&
-            count($data->release_dates->results) > 0
-           )
-        {
+        if (
+            isset($data->release_dates->results)
+            && is_array($data->release_dates->results)
+            && count($data->release_dates->results) > 0
+        ) {
             foreach ($data->release_dates->results as $releaseDatesObject) {
                 $releaseDatesResults = array();
-                if (isset($releaseDatesObject->release_dates) &&
-                    is_array($releaseDatesObject->release_dates) &&
-                    count($releaseDatesObject->release_dates) > 0
-                   )
-                {
+                if (
+                    isset($releaseDatesObject->release_dates)
+                    && is_array($releaseDatesObject->release_dates)
+                    && count($releaseDatesObject->release_dates) > 0
+                ) {
                 if(empty($releaseDatesObject->release_dates[0]->certification)) {
                     continue;
                 }
                     foreach ($releaseDatesObject->release_dates as $release) {
                         $descriptionResults = array();
-                        if (isset($release->descriptors) &&
-                            is_array($release->descriptors) &&
-                            count($release->descriptors) > 0
-                           )
-                        {
+                        if (
+                            isset($release->descriptors)
+                            && is_array($release->descriptors)
+                            && count($release->descriptors) > 0
+                        ) {
                             foreach ($release->descriptors as $description) {
                                 if (!empty($description)) {
                                     $descriptionResults[] = $description;
@@ -328,10 +326,12 @@ class Movie extends MdbBase
                         $releaseDatesResults[] = array(
                             'certification' => $release->certification ?? null,
                             'note' => $release->note ?? null,
-                            'type' => isset($release->type) ?
-                                            $this->typeIdToName($release->type) : 'Not set / not specified',
-                            'releaseDate' => isset($release->release_date) ?
-                                                   date("Y-m-d", strtotime($release->release_date)) : null,
+                            'type' => isset($release->type)
+                                ? $this->typeIdToName($release->type)
+                                : 'Not set / not specified',
+                            'releaseDate' => isset($release->release_date)
+                                ? date("Y-m-d", strtotime($release->release_date))
+                                : null,
                             'descriptors' => $descriptionResults,
                             'iso639' => $release->iso_639_1 ?? null
                         );
@@ -344,10 +344,9 @@ class Movie extends MdbBase
                 );
             }
         }
-        $posterImgPath = isset($data->poster_path) ?
-                               $this->config->baseImageUrl . '/' .
-                               $this->config->posterImageSize .
-                               $data->poster_path : null;
+        $posterImgPath = isset($data->poster_path)
+            ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $data->poster_path
+            : null;
         // results array
         $this->results = array(
             'id' => $data->id ?? null,
@@ -396,13 +395,13 @@ class Movie extends MdbBase
     private function typeIdToName(int $typeId): string
     {
         $ar = array(
-            '0' => 'Not set / not specified',
-            '1' => 'Premiere',
-            '2' => 'Theatrical (limited)',
-            '3' => 'Theatrical',
-            '4' => 'Digital',
-            '5' => 'Physical',
-            '6' => 'Tv'
+            0 => 'Not set / not specified',
+            1 => 'Premiere',
+            2 => 'Theatrical (limited)',
+            3 => 'Theatrical',
+            4 => 'Digital',
+            5 => 'Physical',
+            6 => 'Tv'
         );
         if (isset($ar[$typeId])) {
             return $ar[$typeId];
