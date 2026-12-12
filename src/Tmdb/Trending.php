@@ -44,44 +44,53 @@ class Trending extends MdbBase
     {
         // Data request
         $resultData = $this->api->doListTrendingLookup($type, $timeWindow);
-        if (empty($resultData) || empty((array) $resultData)) {
+        if (
+            empty($resultData)
+            || empty((array) $resultData)
+        ) {
             return $this->trendingResults;
         }
         foreach ($resultData->results as $value) {
-            if (isset($value->media_type) && $value->media_type === 'movie') {
+            if (
+                isset($value->media_type)
+                && $value->media_type === 'movie'
+            ) {
                 $this->trendingResults[] = array(
                     'id' => $value->id ?? null,
                     'name' => $value->title ?? null,
                     'originalName' => $value->original_title ?? null,
                     'date' => $value->release_date ?? null,
                     'type' => $value->media_type ?? 'unknown',
-                    'imgUrl' => isset($value->poster_path) ?
-                                      $this->config->baseImageUrl . '/' .
-                                      $this->config->posterImageSize .
-                                      $value->poster_path : null
+                    'imgUrl' => isset($value->poster_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $value->poster_path
+                        : null
                 );
-            } elseif (isset($value->media_type) && $value->media_type === 'person') {
+            } elseif (
+                isset($value->media_type)
+                && $value->media_type === 'person'
+            ) {
                 $this->trendingResults[] = array(
                     'id' => $value->id ?? null,
                     'name' => $value->name ?? null,
                     'originalName' => $value->original_name ?? null,
                     'type' => $value->media_type ?? 'unknown',
-                    'imgUrl' => isset($value->profile_path) ?
-                                      $this->config->baseImageUrl . '/' .
-                                      $this->config->profileImageSize .
-                                      $value->profile_path : null
+                    'imgUrl' => isset($value->profile_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->profileImageSize . $value->profile_path
+                        : null
                 );
-            } elseif (isset($value->media_type) && $value->media_type === 'tv') {
+            } elseif (
+                isset($value->media_type)
+                && $value->media_type === 'tv'
+            ) {
                 $this->trendingResults[] = array(
                     'id' => $value->id ?? null,
                     'name' => $value->name ?? null,
                     'originalName' => $value->original_name ?? null,
                     'type' => $value->media_type ?? 'unknown',
                     'date' => $value->first_air_date ?? null,
-                    'imgUrl' => isset($value->poster_path) ?
-                                      $this->config->baseImageUrl . '/' .
-                                      $this->config->posterImageSize .
-                                      $value->poster_path : null
+                    'imgUrl' => isset($value->poster_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $value->poster_path
+                        : null
                 );
             }
         }
