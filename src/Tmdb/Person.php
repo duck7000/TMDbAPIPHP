@@ -45,16 +45,19 @@ class Person extends MdbBase
     {
         // Data request
         $data = $this->api->doLookup($this->tmdbID, "person");
-        if (empty($data) || empty((array) $data)) {
+        if (
+            empty($data)
+            || empty((array) $data)
+        ) {
             return $this->results;
         }
         // also known as
         $alsoKnownAsResults = array();
-        if (isset($data->also_known_as) &&
-            is_array($data->also_known_as) &&
-            count($data->also_known_as) > 0
-           )
-        {
+        if (
+            isset($data->also_known_as)
+            && is_array($data->also_known_as)
+            && count($data->also_known_as) > 0
+        ) {
             foreach ($data->also_known_as as $alsoKnownAs) {
                 if (!empty($alsoKnownAs)) {
                     $alsoKnownAsResults[] = $alsoKnownAs;
@@ -63,13 +66,16 @@ class Person extends MdbBase
         }
         // credits as cast
         $castResults = array();
-        if (isset($data->combined_credits->cast) &&
-            is_array($data->combined_credits->cast) &&
-            count($data->combined_credits->cast) > 0
-           )
-        {
+        if (
+            isset($data->combined_credits->cast)
+            && is_array($data->combined_credits->cast)
+            && count($data->combined_credits->cast) > 0
+        ) {
             foreach ($data->combined_credits->cast as $cast) {
-                if (isset($cast->media_type) && $cast->media_type === 'tv') {
+                if (
+                    isset($cast->media_type)
+                    && $cast->media_type === 'tv'
+                ) {
                     $title = $cast->name ?? null;
                     $originalTitle = $cast->original_name ?? null;
                 } else {
@@ -80,10 +86,9 @@ class Person extends MdbBase
                     'id' => $cast->id ?? null,
                     'title' => $title,
                     'originalTitle' => $originalTitle,
-                    'imgPosterPath' => isset($cast->poster_path) ?
-                                             $this->config->baseImageUrl . '/' .
-                                             $this->config->posterImageSize .
-                                             $cast->poster_path : null,
+                    'imgPosterPath' => isset($cast->poster_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $cast->poster_path
+                        : null,
                     'character' => $cast->character ?? null,
                     'creditId' => $cast->credit_id ?? null,
                     'releaseDate' => $cast->release_date ?? null,
@@ -93,29 +98,32 @@ class Person extends MdbBase
         }
         // credits as crew
         $crewResults = array();
-        if (isset($data->combined_credits->crew) &&
-            is_array($data->combined_credits->crew) &&
-            count($data->combined_credits->crew) > 0
-           )
-        {
+        if (
+            isset($data->combined_credits->crew)
+            && is_array($data->combined_credits->crew)
+            && count($data->combined_credits->crew) > 0
+        ) {
             foreach ($data->combined_credits->crew as $crew) {
-                if (isset($crew->media_type) && $crew->media_type === 'tv') {
+                if (
+                    isset($crew->media_type)
+                    && $crew->media_type === 'tv'
+                ) {
                     $title = $crew->name ?? null;
                     $originalTitle = $crew->original_name ?? null;
                 } else {
                     $title = $crew->title ?? null;
                     $originalTitle = $crew->original_title ?? null;
                 }
-                $type = isset($crew->department) ?
-                              lcfirst(str_replace(' ', '', $crew->department)) : 'Uncategorized';
+                $type = isset($crew->department)
+                    ? lcfirst(str_replace(' ', '', $crew->department))
+                    : 'Uncategorized';
                 $crewResults[$type][] = array(
                     'id' => $crew->id ?? null,
                     'title' => $title,
                     'originalTitle' => $originalTitle,
-                    'imgPath' => isset($crew->poster_path) ?
-                                       $this->config->baseImageUrl . '/' .
-                                       $this->config->posterImageSize .
-                                       $crew->poster_path : null,
+                    'imgPath' => isset($crew->poster_path)
+                        ? $this->config->baseImageUrl . '/' . $this->config->posterImageSize . $crew->poster_path
+                        : null,
                     'creditId' => $crew->credit_id ?? null,
                     'job' => $crew->job ?? null,
                     'releaseDate' => $crew->release_date ?? null,
@@ -123,10 +131,9 @@ class Person extends MdbBase
                 );
             }
         }
-        $profileImgPath = isset($data->profile_path) ?
-                                $this->config->baseImageUrl . '/' .
-                                $this->config->profileImageSize .
-                                $data->profile_path : null;
+        $profileImgPath = isset($data->profile_path)
+            ? $this->config->baseImageUrl . '/' . $this->config->profileImageSize . $data->profile_path
+            : null;
         // results array
         $this->results = array(
             'id' => $data->id ?? null,
@@ -134,8 +141,9 @@ class Person extends MdbBase
             'wikidataId' => $data->external_ids->wikidata_id ?? null,
             'name' => $data->name ?? null,
             'adult' => $data->adult ?? true,
-            'gender' => isset($data->gender) ?
-                              $this->genderIdToName($data->gender) : 'Not set / not specified',
+            'gender' => isset($data->gender)
+                ? $this->genderIdToName($data->gender)
+                : 'Not set / not specified',
             'biography' => $data->biography ?? null,
             'birthday' => $data->birthday ?? null,
             'deathday' => $data->deathday ?? null,
